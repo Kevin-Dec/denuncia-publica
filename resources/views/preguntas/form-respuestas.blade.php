@@ -111,7 +111,7 @@
                 <input type="file" class="form-control" id='campoPreguntaAdjunto{{ $Pregunta->preg_id }}' multiple="multiple" required
                     name='campoPreguntaAdjunto[{{ $Pregunta->preg_id }}]'
                     onchange="readURL(this, '#LabelP{{ $Pregunta->preg_id }}', '#campoPreguntaAdjunto{{ $Pregunta->preg_id }}')"
-                    accept="application/pdf" value="{{ $Pregunta->perd_respuesta }}">
+                    accept="image/*" value="{{ $Pregunta->perd_respuesta }}">
             </div>
         @break
             @case(8)
@@ -125,7 +125,7 @@
                     <input type="file" class="form-control" id='campoPreguntaAdjunto{{ $Pregunta->preg_id }}' required
                         name='campoPreguntaAdjunto[{{ $Pregunta->preg_id }}]'
                         onchange="readURL(this, '#LabelP{{ $Pregunta->preg_id }}', '#campoPreguntaAdjunto{{ $Pregunta->preg_id }}')"
-                        accept="application/pdf" value="{{ $Pregunta->perd_respuesta }}">
+                        accept="image/*" value="{{ $Pregunta->perd_respuesta }}">
                 </div>
             @break
             @case(10)

@@ -8,10 +8,11 @@
                     <span class="text-danger"> Si desea corregir el area, simplemente vuelva a dibujar en el mapa y
                         automaticamente se borrará el anterior</span></b>
             </div>
-            <div id="map"></div>
+            <div id="map" variable="#coordenadas"></div>
+            <input name="coordenadas" id="coordenadas" type="hidden">
             <div class="small text-justify mt-1 mb-1">
                 <b>
-                    <span id="AreaProyecto" class="text-green"></span>
+                    <span id="AreaProyecto" class="text-green">s</span>
                 </b>
             </div>
             <div class="col-12 p-0 m-0">

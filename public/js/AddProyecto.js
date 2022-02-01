@@ -10,6 +10,7 @@ var urlAnalisis;
 var urlPreguntas;
 var Urls;
 var Url;
+var ping = null;
 
 
     $("body").on("change", ".dependiente", function(){
@@ -39,63 +40,63 @@ var Url;
         Url = url;
     }
 
+    initMap();
+
     function initMap() {
 
         map = new google.maps.Map(document.getElementById('map'), {
             center: {lat:13.708425, lng: -88.927586},
-            zoom: 9,
+            zoom: 27,
             mapTypeId: 'hybrid'
         });
 
-        geocoder = new google.maps.Geocoder();
-        drawingManager = new google.maps.Marker({
-            position: myLatlng,
-            title:"Hello World!"
-        });
-
-        drawingManager.setMap(map);
-
-        google.maps.event.addListener(drawingManager, 'overlaycomplete', function(event) {
-
-            var coordenadas;
-            var prepath = rutaAnterior;
-            areaPoligono=0;
-            $('#AreaProyecto').innerHTML = "Area:";
-
-            if(prepath){
-                prepath.setMap(null);
+        map.addListener("click", (e) => {
+            console.log(e.latLng)
+            if(ping){
+                ping.setMap(null);
             }
 
-                coordenadas = event.overlay.getPath().getArray();
-                areaPoligono = google.maps.geometry.spherical.computeArea(event.overlay.getPath());
-                $('#AreaProyecto').html("Area: "+ areaPoligono.toFixed(2)+ " m2");
-                var pathsvigea="";
-                for (var i = 0; i < coordenadas.length; i++) {
-                    lat = coordenadas[i].lat();
-                    lng = coordenadas[i].lng();
-                    pathsvigea = pathsvigea + lng + "," + lat + ",";
-                }
+            let idinput= $('#map').attr('variable');
+            $(idinput).val(e.latLng);
 
-                //obtener el nombre del municipio
-                geocoder.geocode({'location': coordenadas[0]}, function(results, status) {
-
-                    if (status === google.maps.GeocoderStatus.OK) {
-                    if (results[1]) {
-                            direccion = results[1].formatted_address;
-                        }
-                    }
-                });
-
-                //fin obtener el nombre del municipio
-                $('#CoordenadasVigea').val(coordenadas);
-
-
-            MakeRequestData(urlAnalisis + '/' + pathsvigea +'/POINT', '#divDVigea');
-            rutaAnterior = event.overlay;
-
+            ping = new google.maps.Marker({
+                position: e.latLng,
+                map,
+                title: "Hello World!",
+              });
 
         });
+
+        var radioBase = new google.maps.Circle({
+            //            strokeColor: '#FF0000',
+            //            strokeOpacity: 0.8,
+                        strokeWeight: 0,
+                        fillColor: 'gray',
+                        fillOpacity: 0.35,
+                        center: {lat:13.98823513722932, lng:  -89.64003246277571},
+                        radius: 500          });
+    radioBase.setMap(map);
     }
+    // function initMap() {
+    //     map = new google.maps.Map(document.getElementById('map'), {
+    //       zoom: 20,
+    //       center: {lat:13.708425, lng: -88.927586},
+    //       mapTypeId: 'hybrid'
+    //     });
+      
+    //     map.addListener("click", (e) => {    
+    //       placeMarkerAndPanTo(e.latLng, map);
+    //     });
+    //   }
+      
+    //   function placeMarkerAndPanTo(latLng, map) {
+    //     new google.maps.Marker({
+    //       position: latLng,
+    //       map,
+    //     });
+    //     map.panTo(latLng);
+    //     console.log(latLng);
+    //   }
 
     function VerificarProyecto(Url, IdForm){
 

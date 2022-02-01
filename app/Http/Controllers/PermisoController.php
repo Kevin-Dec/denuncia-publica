@@ -6,6 +6,7 @@ use App\Models\DetallePermiso;
 use App\Models\Formulario;
 use App\Models\Permiso;
 use App\Models\Sucursal;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -16,9 +17,15 @@ class PermisoController extends Controller
 {
     public function SavePreguntas(Request $request){
 
+          dd($request->campoPregunta);
+       try {
         foreach($request->campoPregunta as $id => $valor){
             DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id) values(?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso')]);
+            
         }
+       } catch (\Throwable $th) {
+          dd($th);
+       }
     }
 
     public function index(){
@@ -35,8 +42,8 @@ class PermisoController extends Controller
         if(!isset($Permiso->perm_id)){
             $Permiso = new Permiso();
             $Permiso->perm_estado = -1;
-            $Permiso->usua_id = Session::get('user-info')->usua_id;
-            $Permiso->form_id = $Forms[0]->form_id;
+            $Permiso->usua_id = 0;
+            $Permiso->form_id = 15;
             $Permiso->perm_fecha = date('Y-m-d');
             $Permiso->save();
         }
@@ -63,7 +70,16 @@ class PermisoController extends Controller
     }
 
     public function GuardarPermiso(Request $request){
-        DB::update('update permisos set perm_estado = 0, form_id = ?, perm_fecha = ? where perm_estado = -1', [$request->SelectForm, date('Y-m-d')]);
-        return $this->index();
+        try {
+         foreach($request->campoPregunta as $id => $valor){
+             DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, tipp_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'),15]);
+             
+      Log::info($request->campoPregunta);
+         }
+        } catch (\Throwable $th) {
+          Log::error($th);
+        }
+    
+    //         return $this->index();
     }
 }

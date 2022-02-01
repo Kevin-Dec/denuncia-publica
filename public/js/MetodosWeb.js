@@ -1,12 +1,12 @@
 var token = $('meta[name=_token]').attr('content');
 var urlBack = '';
 
-function LoadPage(url){
+function LoadPage(url) {
     urlBack = url;
     MakeRequestData(url, '#bodyContent', true);
 }
 
-$("body").on("click", ".page-link", function(event){
+$("body").on("click", ".page-link", function (event) {
 
     event.preventDefault();
     ReplaceData($(this).attr('href'), '#TablePageDiv', true);
@@ -23,7 +23,7 @@ function readURL(input, Name, inputId) {
     }
 }
 
-function AlertConfirmacion(TextAlert){
+function AlertConfirmacion(TextAlert) {
     return new Promise((resolve, reject) => {
         let Titulo = $(TextAlert).text();
 
@@ -36,20 +36,22 @@ function AlertConfirmacion(TextAlert){
             cancelButtonText: 'Cancelar',
             allowOutsideClick: false,
             confirmButtonText: 'Aceptar',
-        }).then((result) =>{
+        }).then((result) => {
             resolve(result.isConfirmed);
         });
     });
 }
 
-function getDataRequest(IdForm, ...Datos){
-    if(IdForm != ''){
+function getDataRequest(IdForm, ...Datos) {
+    if (IdForm != '') {
         var Form = $(IdForm)[0];
         return new FormData(Form);
     }
-    let DataSend = { '_token': token };
+    let DataSend = {
+        '_token': token
+    };
 
-    for( var i = 0; i < Datos.length; i++){
+    for (var i = 0; i < Datos.length; i++) {
         let clave = Datos[i].split('/');
         DataSend[clave[0]] = clave[1];
     }
@@ -57,9 +59,13 @@ function getDataRequest(IdForm, ...Datos){
 }
 
 function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', type = 'GET',
-    accion = 2, IdForm = '', ShowResult = false, closeModal= false, ...params){
+    accion = 2, IdForm = '', ShowResult = false, closeModal = false, ...params) {
+
     let DataSend = getDataRequest(IdForm, ...params);
-    if(HideLoad) LoadingAlert();
+    if (HideLoad) LoadingAlert();
+
+    console.log(DataSend);
+
 
     let confi = {
         type: type,
@@ -68,47 +74,51 @@ function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', typ
         data: (type == 'POST' ? DataSend : null),
         timeout: 800000,
         async: true,
-        success: function(response) {
-            if(ModalName != '') $(ModalName).modal('show');
-             console.log('Metodo replace');
+        success: function (response) {
+            if (ModalName != '') $(ModalName).modal('show');
+            console.log('Metodo replace');
             SetDataResult(ItemReplace, accion, response);
             Swal.close();
 
             $('.selectpicker').selectpicker('refresh');
-            if(ShowResult) ShowAlert('Exito', 'El proceso se ha realizado correctamente','success', false);
+            if (ShowResult) ShowAlert('Exito', 'El proceso se ha realizado correctamente', 'success', false);
 
-            if($(ModalName).is(':visible') && closeModal) $(ModalName).modal('hide');
+            if ($(ModalName).is(':visible') && closeModal) $(ModalName).modal('hide');
         },
-        error: function(error){ ErrorRequest(error); }
+        error: function (error) {
+            ErrorRequest(error);
+        }
     }
 
-    if(IdForm != '') {
+    if (IdForm != '') {
         confi['processData'] = false;
         confi['contentType'] = false;
     }
+
     $.ajax(confi);
+
 }
 
 function ReplaceData(Url, ItemReplace, HideLoad = false, ModalName = '', type = 'GET',
-            accion = 2, IdForm = '', ShowResult = false, closeModal= false, ...params){
-    if(params.length > 0 && params[0].includes('NeedAsk/#')){
+    accion = 2, IdForm = '', ShowResult = false, closeModal = false, ...params) {
+    if (params.length > 0 && params[0].includes('NeedAsk/#')) {
         let info = params[0].split('/');
         params.shift();
         AlertConfirmacion(info[1])
-        .then(response => {
-            if(response){
-                MakeRequestData(Url, ItemReplace, HideLoad, ModalName, type,
-                accion = 2, IdForm, ShowResult, closeModal, ...params);
-            }
-        });
-    }else{
+            .then(response => {
+                if (response) {
+                    MakeRequestData(Url, ItemReplace, HideLoad, ModalName, type,
+                        accion = 2, IdForm, ShowResult, closeModal, ...params);
+                }
+            });
+    } else {
         MakeRequestData(Url, ItemReplace, HideLoad, ModalName, type,
-        accion = 2, IdForm, ShowResult, closeModal, ...params);
+            accion = 2, IdForm, ShowResult, closeModal, ...params);
     }
 }
 
-function SetDataResult(ItemReplace, accion, response){
-    switch(accion){
+function SetDataResult(ItemReplace, accion, response) {
+    switch (accion) {
         case 0:
             $(ItemReplace).append(response);
             break;
@@ -127,22 +137,22 @@ function SetDataResult(ItemReplace, accion, response){
     }
 }
 
-function ErrorRequest(response){
+function ErrorRequest(response) {
 
+    console.log(response);
     Swal.close();
     let r = jQuery.parseJSON(response.responseText);
 
-    if(r.includes('^')){
-        ShowAlert('Error', r.replace('^',''),'error');
-    }else if (r.includes('/Sesion')){
+    if (r.includes('^')) {
+        ShowAlert('Error', r.replace('^', ''), 'error');
+    } else if (r.includes('/Sesion')) {
         location.reload();
-    }
-    else{
-        ShowAlert('Error', 'Ocurrio un error al procesar la solicitud.','error');
+    } else {
+        ShowAlert('Error', 'Ocurrio un error al procesar la solicitud.', 'error');
     }
 }
 
-function LoadingAlert(){
+function LoadingAlert() {
     Swal.fire({
         type: 'info',
         html: '<div class="spinner-border text-warning col-12" role="status"></div><span class="col-12 text-center">Cargando</span>',
@@ -153,7 +163,7 @@ function LoadingAlert(){
     });
 }
 
-function ShowAlert(Titulo, Mensaje, Icono, showButton = true){
+function ShowAlert(Titulo, Mensaje, Icono, showButton = true) {
     Swal.fire({
         title: Titulo,
         text: Mensaje,
@@ -162,6 +172,6 @@ function ShowAlert(Titulo, Mensaje, Icono, showButton = true){
         showConfirmButton: showButton,
         allowOutsideClick: false,
         toast: true,
-        confirmButtonText:'Aceptar'
+        confirmButtonText: 'Aceptar'
     });
 }

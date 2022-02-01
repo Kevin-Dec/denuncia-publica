@@ -12,7 +12,7 @@ class HomeController extends Controller {
     public function Home(){
         $Info = Sucursal::find(Config::get('constants.id_sucursal'));
         $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
-        $Permiso = Permiso::where('usua_id', 1)->where('perm_estado', -1)->first();
+        $Permiso = Permiso::where('usua_id', 0)->where('perm_estado', -1)->first();
 
         return view('main.home-view', compact('Info', 'Forms', 'Permiso'));
     }

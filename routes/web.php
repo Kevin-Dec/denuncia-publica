@@ -12,7 +12,7 @@ use App\Http\Controllers\UsuarioController;
 Route::get('/registro', [UsuarioController::class, 'index'])->name('users.index');
 Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nuevo-usuario');
 
-Route::group(['middleware' => ['auth']], function(){
+
 
     Route::get('/', [HomeController::class, 'Home'])->name('home-home');
 
@@ -41,5 +41,4 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('/get-preguntas-form-anda/{idForm?}/{codigo?}', [AndaController::class, 'GetPreguntasForm'])->name('preguntas-form-anda');
     Route::get('/get-preguntas-hijas-anda/{pregunta?}/{opcion?}/{seccion?}/{loading?}', [AndaController::class, 'GetPreguntasHijas'])->name('get-preguntas-hijas-anda');
     Route::post('/guardar-formulario-anda', [AndaController::class, 'SavePreguntas'])->name('guardar-form-anda');
-});
 

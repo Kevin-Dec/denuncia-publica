@@ -1,10 +1,12 @@
 <form class="card" id="FormPermiso">
     <div class="card-body">
-        @csrf   
+        @csrf
         <div class="col-12 mb-2">
             <div class="small text-justify">
-                <b><span class="black">Dibuje el area del terreno donde estará ubicado su proyecto marcando en el mapa los puntos colindantes.</span>
-                <span class="text-danger"> Si desea corregir el area, simplemente vuelva a dibujar en el mapa y automaticamente se borrará el anterior</span></b>
+                <b><span class="black">Dibuje el area del terreno donde estará ubicado su proyecto marcando en
+                        el mapa los puntos colindantes.</span>
+                    <span class="text-danger"> Si desea corregir el area, simplemente vuelva a dibujar en el mapa y
+                        automaticamente se borrará el anterior</span></b>
             </div>
             <div id="map"></div>
             <div class="small text-justify mt-1 mb-1">
@@ -13,7 +15,8 @@
                 </b>
             </div>
             <div class="col-12 p-0 m-0">
-                <textarea name="CoordenadasVigea" type="text" class="form-control mt-2 d-none" id="CoordenadasVigea"></textarea>
+                <textarea name="CoordenadasVigea" type="text" class="form-control mt-2 d-none"
+                    id="CoordenadasVigea"></textarea>
                 <div class="invalid-feedback small">
                     Selecciona la ubicación en el mapa
                 </div>
@@ -21,9 +24,12 @@
         </div>
 
 
-        <style>.scrolling-wrapper{
-            overflow-x: auto;
-        }</style>
+        <style>
+            .scrolling-wrapper {
+                overflow-x: auto;
+            }
+
+        </style>
         <div class="col-12 p-0 m-0 row" id="divPreguntas">
 
         </div>
@@ -34,7 +40,7 @@
         </div>
         <div class="col-12 p-0 m-0" id="divDVigea"></div>
 
-        <button class="btn btn-success" type="button" onclick="MakeRequestData('{{route('guardar-permiso')}}', '#bodyContent', true, '', 'POST',
+        <button class="btn btn-success" type="button" onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '', 'POST',
         2, '#FormPermiso', true)">
             <i class="fas fa-save"></i> &nbsp; Guardar
         </button>
@@ -42,7 +48,7 @@
 </form>
 
 
-<script src="{{asset('js/AddProyecto.js')}}"></script>
+<script src="{{ asset('js/AddProyecto.js') }}"></script>
 
 
 <script async defer
@@ -50,48 +56,49 @@ src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtn
 </script>
 
 <script>
-    // @foreach($Forms as $item)
-    // //     @if($item->form_id == $Permiso->form_id)
-    //         $('#SelectForm').append('<option value="{{$item->form_id}}" selected>{{$item->form_nombre}}</option>');
-            MakeRequestData('{{route('preguntas-form', [15, 0])}}', '#divPreguntas' );
-    //     @else
-    //         $('#SelectForm').append('<option value="{{$item->form_id}}" >{{$item->form_nombre}}</option>');
-    //     @endif
-    // @endforeach
+    // @foreach ($Forms as $item)
+        // // @if ($item->form_id == $Permiso->form_id)
+            // $('#SelectForm').append('<option value="{{ $item->form_id }}" selected>{{ $item->form_nombre }}</option>');
+            MakeRequestData('{{ route('preguntas-form', [15]) }}', '#divPreguntas' );
+        // @else
+            // $('#SelectForm').append('<option value="{{ $item->form_id }}">{{ $item->form_nombre }}</option>');
+            // @endif
+        // @endforeach
 
-    setUrls("", "{{route('get-preguntas-hijas')}}", "{{route('prem-save-preguntas')}}", "{{route('prem-save-pregunta')}}");
+    setUrls("", "{{ route('get-preguntas-hijas') }}", "{{ route('prem-save-preguntas') }}",
+        "{{ route('prem-save-pregunta') }}");
 
 
 
     $('body').on('click', '.btnNext', function() {
 
-$('input').prop('required', false);
+        $('input').prop('required', false);
 
-let tab = $(this).attr('tabItem');
-let next =  (parseInt(tab) + 1);
-let item = '.tabSection-' + next;
+        let tab = $(this).attr('tabItem');
+        let next = (parseInt(tab) + 1);
+        let item = '.tabSection-' + next;
 
-$('.tabPage-' + tab).removeClass('active show');
-$('.tabPage-' + next ).addClass('active show');
-$(item).removeClass('disabled');
-$('.tabSection-' + tab).removeClass('active');
-$(item).addClass('active');
-$('.formSecundario').removeAttr("required");
+        $('.tabPage-' + tab).removeClass('active show');
+        $('.tabPage-' + next).addClass('active show');
+        $(item).removeClass('disabled');
+        $('.tabSection-' + tab).removeClass('active');
+        $(item).addClass('active');
+        $('.formSecundario').removeAttr("required");
 
-SetDataResult(this, 3, '');
-$('#FormTab-' + tab).addClass('enviado');
+        SetDataResult(this, 3, '');
+        $('#FormTab-' + tab).addClass('enviado');
 
-console.log($(this).attr('tabItem'));
-$("html,body").animate({scrollTop: $('.tabSection-' + tab).offset().top}, 1000);
-MakeRequestData('{{route('prem-save-preguntas')}}', '', false, '', 'POST', 2, '#FormTab-' + tab);
-});
+        console.log($(this).attr('tabItem'));
+        $("html,body").animate({
+            scrollTop: $('.tabSection-' + tab).offset().top
+        }, 1000);
+        MakeRequestData('{{ route('prem-save-preguntas') }}', '', false, '', 'POST', 2, '#FormTab-' + tab);
+    });
 
-$('body').on('change', '.enviado input', function(){
-console.log('Mensaje');
-MakeRequestData('{{route('prem-save-pregunta')}}', '', false, '', 'POST', 2, '', false, false,
-['seccion/' + $(this).closest('form').attr('seccion'), 'nombre/' + $(this).attr('id').replace('campoPregunta', ''), 'valor/' + $(this).val()]);
-});
-
-
-
+    $('body').on('change', '.enviado input', function() {
+        console.log('Mensaje');
+        MakeRequestData('{{ route('prem-save-pregunta') }}', '', false, '', 'POST', 2, '', false, false,
+            ['seccion/' + $(this).closest('form').attr('seccion'), 'nombre/' + $(this).attr('id').replace(
+                'campoPregunta', ''), 'valor/' + $(this).val()]);
+    });
 </script>

@@ -17,7 +17,7 @@
             @if ($FormActual != 0)
                 @csrf
                 <input type="hidden" name="seccion" value="{{ $FormActual }}" class="d-none iseccion">
-                </form>
+    </div>
 
                     @if ($Fill)
                         <script>
@@ -43,7 +43,7 @@
 
             <div class="card-body form-outer tab-pane fade tabPage-{{ $Tab }} {{ $FormActual == 0 ? ' show active' : '' }}"
                 id="pagetabe-{{ $Pregunta->secc_id }}" role="tabpanel">
-                <form id="FormTab-{{ $Tab }}" class="formSecundario row" novalidate
+                <div id="FormTab-{{ $Tab }}" class="formSecundario row" novalidate
                     seccion="{{ $Pregunta->secc_id }}">
                     @php
                         $Tab++;

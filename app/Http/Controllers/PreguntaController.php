@@ -15,7 +15,7 @@ class PreguntaController extends Controller
         if($nuevo){
             DB::delete('delete from permiso_detalle where perm_id = ?', [Session::get('nuevo-permiso')]);
         }else{
-            DB::update('update permisos set form_id = ? where usua_id = ? and perm_estado = -1', [$idForm, 1]);
+            DB::update('update permisos set form_id = ? where usua_id = ? and esta_id = -1', [$idForm, 1]);
         }
 
         $Preguntas = $this->InfoPreguntas('s.secc_id')->join('seccion_formulario as sf', 'sf.secc_id', 's.secc_id')

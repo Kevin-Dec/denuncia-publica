@@ -24,7 +24,7 @@ class ProyectoController extends Controller {
     //     $Info = Sucursal::find(Config::get('constants.id_sucursal'));
     //     $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
     //     Log::info(Config::get('constants.id_sucursal'));
-    //     $Permiso = Permiso::where('usua_id', 1)->where('perm_estado', -1)->first();
+    //     $Permiso = Permiso::where('usua_id', 1)->where('esta_id', -1)->first();
     //     return view('forms.proyecto_form', compact('Info', 'Forms', 'Permiso'));
     // }
 
@@ -32,7 +32,7 @@ class ProyectoController extends Controller {
     // {
     //     $Info = Sucursal::find(Config::get('constants.id_sucursal'));
     //     $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
-    //     $Permiso = Permiso::where('usua_id', 1)->where('perm_estado', -1)->first();
+    //     $Permiso = Permiso::where('usua_id', 1)->where('esta_id', -1)->first();
 
     //     return view('workflow.index', compact('Info', 'Forms', 'Permiso'));
     // }

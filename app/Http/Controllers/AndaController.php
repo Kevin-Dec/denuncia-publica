@@ -36,7 +36,7 @@ class AndaController extends Controller
                 $permiso->usua_id = 1;
                 $permiso->perm_fecha = date('Y-m-d');
                 $permiso->form_id = $idForm;
-                $permiso->perm_estado = 0;
+                $permiso->esta_id = 0;
                 $permiso->perm_codigo = $codigo;
                 $permiso->save();
             }

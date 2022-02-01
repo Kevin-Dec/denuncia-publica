@@ -29,7 +29,7 @@ class PermisoController extends Controller
     }
 
     public function index(){
-        $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('perm_estado', '>=', 0)->paginate(20);
+        $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('esta_id', '>=', 0)->paginate(20);
         return view('permiso.index', compact('Permisos'));
     }
 
@@ -37,11 +37,11 @@ class PermisoController extends Controller
 
         $Info = Sucursal::find(Config::get('constants.id_sucursal'));
         $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
-        $Permiso = Permiso::where('usua_id', 1)->where('perm_estado', -1)->first();
+        $Permiso = Permiso::where('usua_id', 1)->where('esta_id', -1)->first();
 
         if(!isset($Permiso->perm_id)){
             $Permiso = new Permiso();
-            $Permiso->perm_estado = -1;
+            $Permiso->esta_id = -1;
             $Permiso->usua_id = 0;
             $Permiso->form_id = 15;
             $Permiso->perm_fecha = date('Y-m-d');
@@ -96,11 +96,11 @@ class PermisoController extends Controller
         //        throw $th+"a";
         //    }
         if(isset($request->campoPreguntaAdjunto)){
-            foreach ($request->campoPreguntaAdjunto as $key => $value) {
-                       Log::info($request->campoPreguntaAdjunto);
+            foreach ($request->file('campoPreguntaAdjunto') as $key) {
+                       Log::info($key);
                 $identificador = "Denuncia".'_'.rand(5, 15).$key.'.png';
                 $valor = $identificador;
-                $request->campoPreguntaAdjunto[$key]->move(storage_path('uploads'), $identificador);
+                $key->move(storage_path('uploads'), $identificador);
     
                 // DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, tipp_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'), 1]);
             }

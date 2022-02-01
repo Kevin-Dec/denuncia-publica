@@ -19,7 +19,7 @@ class PermisoController extends Controller
     }
 
     public function index(){
-        $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('perm_estado', '>=', 0)->paginate(20);
+        $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('esta_id', '>=', 0)->paginate(20);
         return view('permiso.index', compact('Permisos'));
     }
 
@@ -27,11 +27,11 @@ class PermisoController extends Controller
 
         $Info = Sucursal::find(Config::get('constants.id_sucursal'));
         $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
-        $Permiso = Permiso::where('usua_id',0)->where('perm_estado', -1)->first();
+        $Permiso = Permiso::where('usua_id',0)->where('esta_id', -1)->first();
 
         if(!isset($Permiso->perm_id)){
             $Permiso = new Permiso();
-            $Permiso->perm_estado = -1;
+            $Permiso->esta_id = -1;
             $Permiso->usua_id = 0;
             $Permiso->form_id = $Forms[0]->form_id;
             $Permiso->perm_fecha = date('Y-m-d');

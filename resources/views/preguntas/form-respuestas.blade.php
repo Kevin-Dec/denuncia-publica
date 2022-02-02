@@ -109,8 +109,7 @@
             @php $ErrorMessage = 'Adjunte un archivo'; @endphp
             <div class="custom-file p-0 mb-3">
                 <input type="file" class="form-control" id='campoPreguntaAdjunto{{ $Pregunta->preg_id }}' multiple="multiple" required
-                    name='campoPreguntaAdjunto[{{ $Pregunta->preg_id }}]'
-                    onchange="readURL(this, '#LabelP{{ $Pregunta->preg_id }}', '#campoPreguntaAdjunto{{ $Pregunta->preg_id }}')"
+                    name='campoPreguntaAdjunto[{{$Pregunta->preg_id }}][]'
                     accept="image/*" value="{{ $Pregunta->perd_respuesta }}">
             </div>
         @break

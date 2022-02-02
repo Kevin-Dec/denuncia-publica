@@ -37,20 +37,20 @@ class PermisoController extends Controller
 
         $Info = Sucursal::find(Config::get('constants.id_sucursal'));
         $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
-        $Permiso = Permiso::where('usua_id', 1)->where('esta_id', -1)->first();
+        // $Permiso = Permiso::where('usua_id', 1)->where('esta_id', -1)->first();
 
-        if(!isset($Permiso->perm_id)){
-            $Permiso = new Permiso();
-            $Permiso->esta_id = -1;
-            $Permiso->usua_id = 0;
-            $Permiso->form_id = 15;
-            $Permiso->perm_fecha = date('Y-m-d');
-            $Permiso->save();
-        }
+        // if(!isset($Permiso->perm_id)){
+        //     $Permiso = new Permiso();
+        //     $Permiso->esta_id = -1;
+        //     $Permiso->usua_id = 0;
+        //     $Permiso->form_id = 15;
+        //     $Permiso->perm_fecha = date('Y-m-d');
+        //     $Permiso->save();
+        // }
 
-        Session::put('nuevo-permiso', $Permiso->perm_id);
+        Session::put('nuevo-permiso', 1);
 
-        return view('permiso.form_proyecto', compact('Info', 'Forms', 'Permiso'));
+        return view('permiso.form_proyecto', compact('Info', 'Forms', ));
     }
 
     public function SavePregunta(Request $request){
@@ -70,42 +70,38 @@ class PermisoController extends Controller
     }
 
     public function GuardarPermiso(Request $request){
-        // try {
-        //  foreach($request->campoPregunta as $id => $valor){
-        //     //  DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, tipp_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'),15]);
+    //     try { Log::info($request->campoPregunta);
+    //      foreach($request->campoPregunta as $id => $valor){
+    //         //  DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, tipp_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'),15]);
              
-        //     Log::info($request->campoPregunta);
-        //  }
-        // } catch (\Throwable $th) {
-        //   Log::error($th+"n");
-        // }
-        // try {
-            
-        //  foreach ($request->coordenadas as $key => $value) {
-        //     Log::info($request->coordenadas);
-        // }
-        // } catch (\Throwable $th) {
-        //     throw $th+"c";
-        // // }
-        // try {
-            
-        //     foreach ($request->campoPreguntaAdjunto as $key => $value) {
-        //        Log::info($request->campoPreguntaAdjunto);
-        //    }
-        //    } catch (\Throwable $th) {
-        //        throw $th+"a";
-        //    }
-        if(isset($request->campoPreguntaAdjunto)){
-            foreach ($request->file('campoPreguntaAdjunto') as $key) {
-                       Log::info($key);
-                $identificador = "Denuncia".'_'.rand(5, 15).$key.'.png';
-                $valor = $identificador;
-                $key->move(storage_path('uploads'), $identificador);
+           
+    //      }
+    //     } catch (\Throwable $th) {
+    //       Log::error($th+"n");
+    //     }
+    //     Log::info($request->coordenadas);
+    //     // DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, tipp_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'), 1]);
+    // // //         return $this->index();
     
-                // DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, tipp_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'), 1]);
-            }
+    $request->validate([
+       'campoPreguntaAdjunto' =>'required'
+    ]);
+    
+    try {
+        $files = $request->file('campoPreguntaAdjunto')[160];
+        Log::info($request->campoPreguntaAdjunto[160]);
+        foreach ($files as $file) {
+            $name = $file->getClientOriginalNAme();
+            $file->storeAs('uploads', $name, 'denuncias');
         }
-    //         return $this->index();
+    } catch (\Throwable $th) {
+        Log::error($th);
+    }
+        
+
+    
+
+
     }
     
 }

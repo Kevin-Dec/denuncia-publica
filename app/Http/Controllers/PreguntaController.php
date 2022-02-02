@@ -19,7 +19,7 @@ class PreguntaController extends Controller
         }
 
         $Preguntas = $this->InfoPreguntas('s.secc_id')->join('seccion_formulario as sf', 'sf.secc_id', 's.secc_id')
-        ->where('preg_padre', 1)->where('form_id', $idForm)->get();
+        ->where('preg_padre', 1)->where('sf.form_id', $idForm)->get();
 
         return view('preguntas.form-preguntas', compact('Preguntas'));
     }

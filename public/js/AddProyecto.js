@@ -46,7 +46,7 @@ var ping = null;
 
         map = new google.maps.Map(document.getElementById('map'), {
             center: {lat:13.708425, lng: -88.927586},
-            zoom: 27,
+            zoom: 17,
             mapTypeId: 'hybrid'
         });
 

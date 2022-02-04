@@ -75,8 +75,13 @@ var ping = null;
                         fillOpacity: 0.35,
                         center: {lat:13.98823513722932, lng:  -89.64003246277571},
                         radius: 500          });
-    radioBase.setMap(map);
+        radioBase.setMap(map);
     }
+
+    function aber() {
+        
+    }
+
     // function initMap() {
     //     map = new google.maps.Map(document.getElementById('map'), {
     //       zoom: 20,

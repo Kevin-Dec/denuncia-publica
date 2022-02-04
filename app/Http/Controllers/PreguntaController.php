@@ -18,8 +18,11 @@ class PreguntaController extends Controller
             DB::update('update permisos set form_id = ? where usua_id = ? and esta_id = -1', [$idForm, 1]);
         }
 
-        $Preguntas = $this->InfoPreguntas('s.secc_id')->join('seccion_formulario as sf', 'sf.secc_id', 's.secc_id')
-        ->where('preg_padre', 1)->where('sf.form_id', $idForm)->get();
+        $Preguntas = $this->InfoPreguntas('s.secc_id')
+                            ->join('seccion_formulario as sf', 'sf.secc_id', 's.secc_id')
+                            ->where('preg_padre', 1)
+                            ->where('sf.form_id', $idForm)
+                            ->get();
 
         return view('preguntas.form-preguntas', compact('Preguntas'));
     }
@@ -27,7 +30,7 @@ class PreguntaController extends Controller
     private function InfoPreguntas($seccion = '', $select = [], $idpreg = 'pa.preg_id'){
 
         $info = array_merge(['p.*', DB::raw('if(isnull(pred_id), 0, 1) as DEPENDE'), 's.secc_id', 's.secc_nombre',
-        'perd_respuesta', 'vali_clase'], $select);
+        'perd_respuesta', 'vali_clase', 'preg_orden', 'secf_orden'], $select);
 
         return PreguntaSeccion::join('preguntas as p', 'p.preg_id', 'pregunta_seccion.preg_id')
         ->join('secciones as s', 's.secc_id', 'pregunta_seccion.secc_id')
@@ -38,8 +41,8 @@ class PreguntaController extends Controller
              $join->on('pd.secc_id', $seccion);
             $join->where('perm_id', Session::get('nuevo-permiso'));
         })
-        ->distinct()->select($info)->orderBy('s.secc_id');
-        //->orderBy('preg_orden');
+        ->distinct()->select($info)->orderBy('secf_orden')
+        ->orderBy('preg_orden');
 
 
         return Pregunta::join('pregunta_seccion as ps', 'ps.preg_id', 'preguntas.preg_id')

@@ -2,19 +2,19 @@
     <div class="card-body">
         @csrf
         <div class="col-12 mb-2">
-            <div class="small text-justify">
+            {{-- <div class="small text-justify">
                 <b><span class="black">Dibuje el area del terreno donde estará ubicado su proyecto marcando en
                         el mapa los puntos colindantes.</span>
                     <span class="text-danger"> Si desea corregir el area, simplemente vuelva a dibujar en el mapa y
                         automaticamente se borrará el anterior</span></b>
             </div>
-            <div id="map" variable="#coordenadas"></div>
+            <div id="map" variable="#coordenadas"></div> --}}
             <input name="coordenadas" id="coordenadas" type="hidden">
-            <div class="small text-justify mt-1 mb-1">
+            {{-- <div class="small text-justify mt-1 mb-1">
                 <b>
                     <span id="AreaProyecto" class="text-green">s</span>
                 </b>
-            </div>
+            </div> --}}
             <div class="col-12 p-0 m-0">
                 <textarea name="CoordenadasVigea" type="text" class="form-control mt-2 d-none"
                     id="CoordenadasVigea"></textarea>
@@ -35,10 +35,6 @@
 
         </div>
 
-        <div class="col-12 m-0 p-0 row mt-3 mb-3">
-            <div class="font-weight-bold">- Sensibilidad al medio</div>
-            <hr class="sidebar-divider colorSea col-12 justify-content-start m-0">
-        </div>
         <div class="col-12 p-0 m-0" id="divDVigea"></div>
 
         <button class="btn btn-success" type="button" onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '', 'POST',

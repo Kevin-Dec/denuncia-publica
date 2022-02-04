@@ -55,7 +55,7 @@
         $DivDepende = '';
         $Dependiente = '';
         $ErrorMessage = '';
-        
+
         if ($Pregunta->DEPENDE > 0) {
             $DivDepende = '<div class="col-12 ml-10" id="contenedor' . $Pregunta->preg_id . '"></div>';
             $Dependiente = 'dependiente';
@@ -77,8 +77,8 @@
                     $ErrorMessage = 'Seleccione una opción';
                     //$selecciones[] = $Pregunta->preg_id;
                     $idPregunta;
-                    if (isset($Pregunta->pred_id)) {
-                        $idPregunta = $Pregunta->pred_id;
+                    if (isset($Pregunta->preg_id)) {
+                        $idPregunta = $Pregunta->preg_id;
                     } else {
                         $idPregunta = $Pregunta->preg_id;
                     }
@@ -95,27 +95,27 @@
             @break
           @case(3)
                 @php $ErrorMessage = 'Complete este campo'; @endphp
-                <input type='text' class='form-control {{ $Dependiente }}' 
+                <input type='text' class='form-control {{ $Dependiente }}'
                 id='campoPregunta{{ $Pregunta->preg_id }}' required
                     name='campoPregunta[{{ $Pregunta->preg_id }}]' min='0' max='10000000' value="{{ $Pregunta->perd_respuesta }}">
             @break
             @case(4)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
                 <input type='number' class='form-control {{ $Dependiente }} {{ $Pregunta->vali_clase }}' required
-                    id='campoPregunta{{ $Pregunta->pred_id }}' name='campoPregunta[{{ $Pregunta->pred_id }}]' min='0'
+                    id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]' min='0'
                     max='10000000' step='1' value="{{ $Pregunta->perd_respuesta }}">
             @break
             @case(5)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
                 <input type='number' class='form-control {{ $Dependiente }} {{ $Pregunta->vali_clase }}' required
-                    id='campoPregunta{{ $Pregunta->pred_id }}' name='campoPregunta[{{ $Pregunta->pred_id }}]' min='0'
+                    id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]' min='0'
                     max='10000000' step=".01" value="{{ $Pregunta->perd_respuesta }}">
             @break
             @case(6)
                 @php $ErrorMessage = 'Seleccione una fecha valida'; @endphp
                 <input type="date" class='form-control {{ $Dependiente }}' required
-                    id='campoPregunta{{ $Pregunta->pred_id }}' onkeydown="return false" max="{{ date('Y-m-d') }}"
-                    name='campoPregunta[{{ $Pregunta->pred_id }}]' value="{{ $Pregunta->perd_respuesta }}">
+                    id='campoPregunta{{ $Pregunta->preg_id }}' onkeydown="return false" max="{{ date('Y-m-d') }}"
+                    name='campoPregunta[{{ $Pregunta->preg_id }}]' value="{{ $Pregunta->perd_respuesta }}">
             @break
             @case(7)
                 @php $ErrorMessage = 'Adjunte un archivo'; @endphp
@@ -127,25 +127,25 @@
             @break
             @case(8)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
-                <textarea class="form-control" id='campoPregunta{{ $Pregunta->pred_id }}' required
-                    name='campoPregunta[{{ $Pregunta->pred_id }}]'>{{ $Pregunta->perd_respuesta }}</textarea>
+                <textarea class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}' required
+                    name='campoPregunta[{{ $Pregunta->preg_id }}]'>{{ $Pregunta->perd_respuesta }}</textarea>
             @break
             @case(9)
                 @php $ErrorMessage = 'Adjunte un archivo'; @endphp
                 <div class="custom-file p-0 mb-3">
-                    <input type="file" class="form-control" id='campoPreguntaAdjunto{{ $Pregunta->pred_id }}' required
-                        name='campoPreguntaAdjunto[{{ $Pregunta->pred_id }}]'
-                        onchange="readURL(this, '#LabelP{{ $Pregunta->pred_id }}', '#campoPreguntaAdjunto{{ $Pregunta->pred_id }}')"
+                    <input type="file" class="form-control" id='campoPreguntaAdjunto{{ $Pregunta->preg_id }}' required
+                        name='campoPreguntaAdjunto[{{ $Pregunta->preg_id }}]'
+                        onchange="readURL(this, '#LabelP{{ $Pregunta->preg_id }}', '#campoPreguntaAdjunto{{ $Pregunta->preg_id }}')"
                         accept="application/pdf" value="{{ $Pregunta->perd_respuesta }}">
                 </div>
             @break
             @case(10)
                 @php
                     $ErrorMessage = 'Seleccione una opción';
-                    //array_push($selecciones, $Pregunta->pred_id);
+                    //array_push($selecciones, $Pregunta->preg_id);
                 @endphp
                 <select multiple class="selectpicker form-control {{ $Dependiente }}"
-                    id='campoPregunta{{ $Pregunta->pred_id }}' name='campoPregunta[{{ $Pregunta->pred_id }}]'
+                    id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]'
                     required>
                     <option disabled value="">Seleccionar</option>
                 </select>

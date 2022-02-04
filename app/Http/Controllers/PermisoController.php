@@ -30,7 +30,7 @@ class PermisoController extends Controller
 
     public function index()
     {
-        $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('esta_id', '>=', 0)->paginate(20);
+        $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('permisos.esta_id', '>=', 0)->paginate(20);
         return view('permiso.index', compact('Permisos'));
     }
 
@@ -39,16 +39,6 @@ class PermisoController extends Controller
 
         $Info = Sucursal::find(Config::get('constants.id_sucursal'));
         $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
-        // $Permiso = Permiso::where('usua_id', 1)->where('esta_id', -1)->first();
-
-        // if(!isset($Permiso->perm_id)){
-        //     $Permiso = new Permiso();
-        //     $Permiso->esta_id = -1;
-        //     $Permiso->usua_id = 0;
-        //     $Permiso->form_id = 15;
-        //     $Permiso->perm_fecha = date('Y-m-d');
-        //     $Permiso->save();
-        // }
 
         Session::put('nuevo-permiso', 1);
 
@@ -76,8 +66,16 @@ class PermisoController extends Controller
     {
         $id_perm = rand(1, 999999);
         $perm_id = "DEN-" . $id_perm;
+
         try {
-            DB::insert('insert into permisos (perm_id, form_id, perm_fecha,esta_id, perm_codigo) values (?,?,?,?,?)', [$id_perm, 15, date("Y-m-d H:i:s"), 19, $perm_id]);
+            $Permiso = new Permiso();
+            $Permiso->form_id = 15;
+            $Permiso->perm_fecha = date("Y-m-d H:i:s");
+            $Permiso->esta_id = 19;
+            $Permiso->perm_codigo = $perm_id;
+            $Permiso->save();
+            $id_perm = $Permiso->perm_id;
+
             foreach ($request->campoPregunta as $id => $valor) {
                 try {
                     DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [$id, $request->seccion, $valor, $id_perm, 15]);
@@ -85,10 +83,13 @@ class PermisoController extends Controller
                     Log::error($th);
                 }
             }
+
             $request->validate([
                 'campoPreguntaAdjunto' => 'required'
             ]);
+
             $files = $request->file('campoPreguntaAdjunto')[163];
+
             foreach ($files as $file) {
                 $name = $file->getClientOriginalNAme();
                 $file->storeAs('uploads', $name, 'denuncias');
@@ -99,7 +100,7 @@ class PermisoController extends Controller
         }
         // Log::info($request->coordenadas);
         // DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'), 1]);
-        // //         
+        // //
 
         // if ($request->hasFile('campoPreguntaAdjunto[163]')) {
 

@@ -26,7 +26,7 @@ class PreguntaController extends Controller
 
     private function InfoPreguntas($seccion = '', $select = [], $idpreg = 'pa.preg_id'){
 
-        $info = array_merge(['p.*', DB::raw('if(isnull(pred_id), 0, 1) as DEPENDE'), 's.secc_id', 's.secc_nombre', 
+        $info = array_merge(['p.*', DB::raw('if(isnull(pred_id), 0, 1) as DEPENDE'), 's.secc_id', 's.secc_nombre',
         'perd_respuesta', 'vali_clase'], $select);
 
         return PreguntaSeccion::join('preguntas as p', 'p.preg_id', 'pregunta_seccion.preg_id')
@@ -51,7 +51,8 @@ class PreguntaController extends Controller
 
     public function GetPreguntasHijas($pregunta, $opcion, $seccion, $loading){
 
-        $Preguntas = Pregunta::join('pregunta_accion as pa', 'pa.pred_id', 'preguntas.preg_id')->where('pa.preg_id', $pregunta)->where('pa.opci_id', $opcion)->get('*', '0 as secc_id');
+        $Preguntas = Pregunta::join('pregunta_accion as pa', 'pa.pred_id', 'preguntas.preg_id')->where('pa.preg_id', $pregunta)->where('pa.opci_id', $opcion)
+        ->get('preguntas.*', '0 as secc_id');
         $hijas = true;
 
 

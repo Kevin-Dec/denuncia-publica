@@ -26,17 +26,20 @@ class PreguntaController extends Controller
 
     private function InfoPreguntas($seccion = '', $select = [], $idpreg = 'pa.preg_id'){
 
-        $info = array_merge(['p.*', DB::raw('if(isnull(pred_id), 0, 1) as DEPENDE'), 's.secc_id', 's.secc_nombre', 'perd_respuesta'], $select);
+        $info = array_merge(['p.*', DB::raw('if(isnull(pred_id), 0, 1) as DEPENDE'), 's.secc_id', 's.secc_nombre', 
+        'perd_respuesta', 'vali_clase'], $select);
 
         return PreguntaSeccion::join('preguntas as p', 'p.preg_id', 'pregunta_seccion.preg_id')
         ->join('secciones as s', 's.secc_id', 'pregunta_seccion.secc_id')
+        ->leftjoin('validaciones as v', 'v.vali_id', 'p.vali_id')
         ->leftjoin('pregunta_accion as pa', $idpreg, 'p.preg_id')
         ->leftjoin('permiso_detalle as pd', function($join) use ($seccion){
              $join->on('pd.preg_id', 'p.preg_id');
              $join->on('pd.secc_id', $seccion);
-              $join->where('perm_id', Session::get('nuevo-permiso'));
+            $join->where('perm_id', Session::get('nuevo-permiso'));
         })
         ->distinct()->select($info)->orderBy('s.secc_id');
+        //->orderBy('preg_orden');
 
 
         return Pregunta::join('pregunta_seccion as ps', 'ps.preg_id', 'preguntas.preg_id')

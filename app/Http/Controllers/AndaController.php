@@ -105,7 +105,7 @@ class AndaController extends Controller
                     $permiso->perm_id = Session::get('nuevo_permiso');
                 }
 
-                $permiso->tipp_id = $request->tipo;
+                $permiso->form_id = $request->tipo;
                 $permiso->perd_respuesta = $valor;
                 $permiso->secc_id = 1;
                 $permiso->save();

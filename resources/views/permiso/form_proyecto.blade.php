@@ -8,8 +8,8 @@
                     <span class="text-danger"> Si desea corregir el area, simplemente vuelva a dibujar en el mapa y
                         automaticamente se borrará el anterior</span></b>
             </div>
-            <div id="map" variable="#coordenadas"></div> --}}
-            <input name="coordenadas" id="coordenadas" type="hidden">
+            <div id="map" variable="#coordenadas"></div>
+            <input name="coordenadas" id="coordenadas" type="hidden"> --}}
             {{-- <div class="small text-justify mt-1 mb-1">
                 <b>
                     <span id="AreaProyecto" class="text-green">s</span>
@@ -79,7 +79,7 @@ src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtn
         SetDataResult(this, 3, '');
         $('#FormTab-' + tab).addClass('enviado');
 
-        console.log($(this).attr('tabItem'));
+        // console.log($(this).attr('tabItem'));
         $("html,body").animate({
             scrollTop: $('.tabSection-' + tab).offset().top
         }, 1000);
@@ -87,7 +87,7 @@ src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtn
     });
 
     $('body').on('change', '.enviado input', function() {
-        console.log('Mensaje');
+        // console.log('Mensaje');
         MakeRequestData('{{ route('prem-save-pregunta') }}', '', false, '', 'POST', 2, '', false, false,
             ['seccion/' + $(this).closest('form').attr('seccion'), 'nombre/' + $(this).attr('id').replace(
                 'campoPregunta', ''), 'valor/' + $(this).val()]);

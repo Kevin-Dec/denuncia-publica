@@ -28,7 +28,7 @@
                         $Fill = false;
                     @endphp
                 @else
-                    <div id="map" class="my-4" variable="#coordenadas"></div>
+                    <div id="map" class="my-4 d-none" idMapa="" variable="#coordenadas"></div>
                     <div class="col-12 m-0 p-0 d-flex justify-content-end align-items-center mt-4 field idSiguiente">
                         <a type="button"
                             class="next btn bg-primary p-2 rounded-2 text-center justify-content-end btnNext"
@@ -156,7 +156,7 @@
                     <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]'
                     required readonly>
                     <div class="input-group-text p-0">
-                        <button type="button" class="btn btn-sm btn-primary w-100 h-100" onclick="aber()">
+                        <button type="button" class="btn btn-sm btn-primary w-100 h-100" onclick="MostrarMapa({{ $Pregunta->preg_id }})">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
                                 <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
                             </svg>
@@ -194,7 +194,7 @@
     @endforeach
 
     <script>
-        Console.log("Entra");
+        // console.log("Entra");
         if (!$('.tabSection-' + '{{ $Tab - 1 }}').hasClass('disabled')) {
             $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
         }
@@ -211,7 +211,8 @@
                 placeholder: 'P000-000'
             });
             $('.correo').mask(
-                ' /^(([^<>()\[\]\\.,;:\s@”]+(\.[^<>()\[\]\\.,;:\s@”]+)*)|(“.+”))@((\[[0–9]{1,3}\.[0–9]{1,3}\.[0–9]{1,3}\.[0–9]{1,3}])|(([a-zA-Z\-0–9]+\.)+[a-zA-Z]{2,}))$/',
-                placeholder: 'email@email.com')
+                ' /^(([^<>()\[\]\\.,;:\s@”]+(\.[^<>()\[\]\\.,;:\s@”]+)*)|(“.+”))@((\[[0–9]{1,3}\.[0–9]{1,3}\.[0–9]{1,3}\.[0–9]{1,3}])|(([a-zA-Z\-0–9]+\.)+[a-zA-Z]{2,}))$/', {
+                placeholder: 'email@email.com'
+            })
         });
     </script>

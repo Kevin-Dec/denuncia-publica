@@ -11,6 +11,8 @@ var urlPreguntas;
 var Urls;
 var Url;
 var ping = null;
+var lat, lng;
+var coordenadas;
 
 
     $("body").on("change", ".dependiente", function(){
@@ -40,18 +42,17 @@ var ping = null;
         Url = url;
     }
 
-    initMap();
+    // initMap();
 
-    function initMap() {
+    function initMap(id) {
 
         map = new google.maps.Map(document.getElementById('map'), {
             center: {lat:13.708425, lng: -88.927586},
-            zoom: 17,
+            zoom: 9,
             mapTypeId: 'hybrid'
         });
 
         map.addListener("click", (e) => {
-            console.log(e.latLng)
             if(ping){
                 ping.setMap(null);
             }
@@ -63,23 +64,31 @@ var ping = null;
                 position: e.latLng,
                 map,
                 title: "Hello World!",
-              });
+            });
 
+            lat = ping.getPosition().lat();
+            lng = ping.getPosition().lng();
+            coordenadas = `${lat},${lng}`;
+            $(`#campoPregunta${id}`).val(coordenadas);
         });
 
         var radioBase = new google.maps.Circle({
-            //            strokeColor: '#FF0000',
-            //            strokeOpacity: 0.8,
-                        strokeWeight: 0,
-                        fillColor: 'gray',
-                        fillOpacity: 0.35,
-                        center: {lat:13.98823513722932, lng:  -89.64003246277571},
-                        radius: 500          });
+                // strokeColor: '#FF0000',
+                // strokeOpacity: 0.8,
+                strokeWeight: 0,
+                fillColor: 'gray',
+                fillOpacity: 0.35,
+                center: {lat:13.98823513722932, lng:  -89.64003246277571},
+                radius: 500          
+        });
         radioBase.setMap(map);
     }
 
-    function aber() {
-        
+    function MostrarMapa(id) {
+        let idMap = $('#map').attr('idMapa');
+        $(idMap).val(idMap);
+        $('#map').removeClass('d-none').addClass('d-block');
+        initMap(id);
     }
 
     // function initMap() {

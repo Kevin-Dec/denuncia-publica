@@ -64,7 +64,7 @@ function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', typ
     let DataSend = getDataRequest(IdForm, ...params);
     if (HideLoad) LoadingAlert();
 
-    console.log(DataSend);
+    // console.log(DataSend);
 
 
     let confi = {
@@ -76,7 +76,7 @@ function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', typ
         async: true,
         success: function (response) {
             if (ModalName != '') $(ModalName).modal('show');
-            console.log('Metodo replace');
+            // console.log('Metodo replace');
             SetDataResult(ItemReplace, accion, response);
             Swal.close();
 
@@ -139,7 +139,7 @@ function SetDataResult(ItemReplace, accion, response) {
 
 function ErrorRequest(response) {
 
-    console.log(response);
+    // console.log(response);
     Swal.close();
     let r = jQuery.parseJSON(response.responseText);
 

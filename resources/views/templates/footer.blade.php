@@ -22,7 +22,7 @@
                     <i class="fab fa-youtube colorSeaText small">&nbsp&nbsp&nbsp /MARNsv</i>
                 </div>
                 <div class="col-xl-6 col-md-6 col-sm-12 text-left mb-3">
-                    <i class="fa fa-envelope colorSeaText small">&nbsp&nbsp&nbsp sea@marn.gob.sv</i>
+                    <i class="fa fa-envelope colorSeaText small"> denuncias@marn.gob.sv</i>
                 </div>
             </div>
             

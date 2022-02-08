@@ -15,19 +15,6 @@ use Illuminate\Support\Facades\Session;
 
 class PermisoController extends Controller
 {
-    public function SavePreguntas(Request $request)
-    {
-
-        dd($request->campoPregunta);
-        try {
-            foreach ($request->campoPregunta as $id => $valor) {
-                DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id) values(?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso')]);
-            }
-        } catch (\Throwable $th) {
-            dd($th);
-        }
-    }
-
     public function index()
     {
         $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('permisos.esta_id', '>=', 0)->paginate(20);
@@ -45,22 +32,6 @@ class PermisoController extends Controller
         return view('permiso.form_proyecto', compact('Info', 'Forms',));
     }
 
-    public function SavePregunta(Request $request)
-    {
-        $request->nombre = str_replace(' ', '', $request->nombre);
-
-        $PregHija = DetallePermiso::where('secc_id', $request->seccion)->where('preg_id', $request->nombre)->first();
-
-        if (!isset($PregHija->perd_id)) {
-            $PregHija = new DetallePermiso();
-            $PregHija->preg_id = $request->nombre;
-            $PregHija->secc_id = $request->seccion;
-            $PregHija->perm_id = Session::get('nuevo-permiso');
-        }
-
-        $PregHija->perd_respuesta = $request->valor;
-        $PregHija->save();
-    }
 
     public function GuardarPermiso(Request $request)
     {

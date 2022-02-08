@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\AndaController;
 use App\Http\Controllers\PermisoController;
 use App\Http\Controllers\PreguntaController;
 use Illuminate\Support\Facades\Route;
@@ -35,10 +34,4 @@ Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nue
 
     Route::get('/form', [ProyectoController::class, 'FunctionName'])->name('form');
     Route::get('/estadisticas', [HomeController::class, 'Estadisticas']);
-
-    Route::get('/anda', [AndaController::class, 'index'])->name('index-anda');
-    Route::get('/anda-orden', [AndaController::class, 'UpdateOrden'])->name('anda-orden');
-    Route::get('/get-preguntas-form-anda/{idForm?}/{codigo?}', [AndaController::class, 'GetPreguntasForm'])->name('preguntas-form-anda');
-    Route::get('/get-preguntas-hijas-anda/{pregunta?}/{opcion?}/{seccion?}/{loading?}', [AndaController::class, 'GetPreguntasHijas'])->name('get-preguntas-hijas-anda');
-    Route::post('/guardar-formulario-anda', [AndaController::class, 'SavePreguntas'])->name('guardar-form-anda');
 

@@ -44,25 +44,14 @@ class PreguntaController extends Controller
         ->distinct()->select($info)->orderBy('secf_orden')
         ->orderBy('preg_orden');
 
-
-        return Pregunta::join('pregunta_seccion as ps', 'ps.preg_id', 'preguntas.preg_id')
-        ->join('secciones as s', 's.secc_id', 'ps.secc_id')
-        ->select($info)
-        ->leftjoin('permiso_detalle as pd', function($join) use ($seccion){  $join->on('pd.preg_id', 'preguntas.preg_id'); $join->on('pd.secc_id', $seccion); $join->on('perm_id',DB::raw('-1')); })
-        ->orderBy('secc_id');
     }
 
     public function GetPreguntasHijas($pregunta, $opcion, $seccion, $loading){
 
-        $Preguntas = Pregunta::join('pregunta_accion as pa', 'pa.pred_id', 'preguntas.preg_id')->where('pa.preg_id', $pregunta)->where('pa.opci_id', $opcion)
-        ->get('preguntas.*', '0 as secc_id');
-        $hijas = true;
-
-
-        if($loading){
-            DB::delete('delete from permiso_detalle where preg_id in (select pred_id from pregunta_accion pa where preg_id = ? and opci_id != ?)
-             and secc_id = ? and perm_id = ?', [$pregunta, $opcion, $seccion, Session::get('nuevo-permiso')]);
-        }
+        $Preguntas = Pregunta::join('pregunta_accion as pa', 'pa.pred_id', 'preguntas.preg_id', 'preguntas.vali_id' )
+        ->where('pa.preg_id', $pregunta)->leftjoin('validaciones as v', 'v.vali_id', 'preguntas.vali_id')->where('pa.opci_id', $opcion)
+        ->get(['preguntas.*', DB::raw('0 as secc_id'), 'vali_clase']);
+        $hijas = true;       
 
         return view('preguntas.form-preguntas', compact('Preguntas', 'hijas'));
     }

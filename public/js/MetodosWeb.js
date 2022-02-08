@@ -22,7 +22,18 @@ function readURL(input, Name, inputId) {
         reader.readAsDataURL(input.files[0]);
     }
 }
+function ValidarForm(form){
 
+    let newform = $(form)[0];
+
+    if (form && !newform.checkValidity()) {
+
+        newform.classList.add('was-validated');
+        app.notificacion('error', 'Uno o mas campos se han ingresado incorrectamente');
+        return true;
+    }
+    return false;
+}
 function AlertConfirmacion(TextAlert) {
     return new Promise((resolve, reject) => {
         let Titulo = $(TextAlert).text();
@@ -60,7 +71,9 @@ function getDataRequest(IdForm, ...Datos) {
 
 function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', type = 'GET',
     accion = 2, IdForm = '', ShowResult = false, closeModal = false, ...params) {
-
+        if(IdForm.includes('##')){
+            IdForm = IdForm.replace('##', '#');
+        }else if(ValidarForm(IdForm)){ return; }
     let DataSend = getDataRequest(IdForm, ...params);
     if (HideLoad) LoadingAlert();
 

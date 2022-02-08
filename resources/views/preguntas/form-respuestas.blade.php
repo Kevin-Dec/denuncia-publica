@@ -56,7 +56,7 @@
         $DivDepende = '';
         $Dependiente = '';
         $ErrorMessage = '';
-
+        
         if ($Pregunta->DEPENDE > 0) {
             $DivDepende = '<div class="col-12 ml-10" id="contenedor' . $Pregunta->preg_id . '"></div>';
             $Dependiente = 'dependiente';
@@ -94,11 +94,16 @@
 
                 </select>
             @break
-          @case(3)
+            @case(3)
                 @php $ErrorMessage = 'Complete este campo'; @endphp
-                <input type='text' class='form-control {{ $Dependiente }}'
-                id='campoPregunta{{ $Pregunta->preg_id }}' required
-                    name='campoPregunta[{{ $Pregunta->preg_id }}]' min='0' max='10000000' value="{{ $Pregunta->perd_respuesta }}">
+                <input type='text' class='form-control {{ $Dependiente }}{{ $Pregunta->vali_clase }}'
+                    id='campoPregunta{{ $Pregunta->preg_id }}' required name='campoPregunta[{{ $Pregunta->preg_id }}]'
+                    min='0' max='10000000' value="{{ $Pregunta->perd_respuesta }}">
+                @php
+                   echo' <script>
+                        validacion();
+                    </script>';
+                @endphp
             @break
             @case(4)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
@@ -153,12 +158,15 @@
             @break
             @case(11)
                 <div class="input-group p-0">
-                    <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]'
-                    required readonly>
+                    <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'
+                        name='campoPregunta[{{ $Pregunta->preg_id }}]' required readonly>
                     <div class="input-group-text p-0">
-                        <button type="button" class="btn btn-sm btn-primary w-100 h-100" onclick="MostrarMapa({{ $Pregunta->preg_id }})">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
-                                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+                        <button type="button" class="btn btn-sm btn-primary w-100 h-100"
+                            onclick="MostrarMapa({{ $Pregunta->preg_id }})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
                             </svg>
                         </button>
                     </div>
@@ -192,27 +200,8 @@
     @endphp
 
     @endforeach
-
     <script>
-        // console.log("Entra");
         if (!$('.tabSection-' + '{{ $Tab - 1 }}').hasClass('disabled')) {
             $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
         }
-
-        bootstrapValidate('.dui', 'max:10: El formato es invalido');
-        bootstrapValidate('.placa', 'max:9: El formato es invalido');
-        bootstrapValidate('.correo', 'El formato es invalido');
-
-        $(document).ready(function() {
-            $('.dui').mask('00000000-0', {
-                placeholder: '000000000-0'
-            });
-            $('.placa').mask('P000-000', {
-                placeholder: 'P000-000'
-            });
-            $('.correo').mask(
-                ' /^(([^<>()\[\]\\.,;:\s@”]+(\.[^<>()\[\]\\.,;:\s@”]+)*)|(“.+”))@((\[[0–9]{1,3}\.[0–9]{1,3}\.[0–9]{1,3}\.[0–9]{1,3}])|(([a-zA-Z\-0–9]+\.)+[a-zA-Z]{2,}))$/', {
-                placeholder: 'email@email.com'
-            })
-        });
     </script>

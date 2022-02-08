@@ -1,4 +1,4 @@
-<form class="card" id="FormPermiso">
+<form class="card" id="FormPermiso" novalidate>
     <div class="card-body">
         @csrf
         <div class="col-12 mb-2">
@@ -53,8 +53,8 @@ src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtn
 </script>
 
 <script>
-            MakeRequestData('{{ route('preguntas-form', [15]) }}', '#divPreguntas' );
-      
+    MakeRequestData('{{ route('preguntas-form', [15]) }}', '#divPreguntas');
+
 
     setUrls("", "{{ route('get-preguntas-hijas') }}", "{{ route('prem-save-preguntas') }}",
         "{{ route('prem-save-pregunta') }}");
@@ -63,7 +63,7 @@ src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtn
 
     $('body').on('click', '.btnNext', function() {
 
-        $('input').prop('required', false);
+        $('input').prop('required', true);
 
         let tab = $(this).attr('tabItem');
         let next = (parseInt(tab) + 1);
@@ -78,8 +78,6 @@ src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtn
 
         SetDataResult(this, 3, '');
         $('#FormTab-' + tab).addClass('enviado');
-
-        // console.log($(this).attr('tabItem'));
         $("html,body").animate({
             scrollTop: $('.tabSection-' + tab).offset().top
         }, 1000);
@@ -87,9 +85,9 @@ src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtn
     });
 
     $('body').on('change', '.enviado input', function() {
-        // console.log('Mensaje');
         MakeRequestData('{{ route('prem-save-pregunta') }}', '', false, '', 'POST', 2, '', false, false,
             ['seccion/' + $(this).closest('form').attr('seccion'), 'nombre/' + $(this).attr('id').replace(
                 'campoPregunta', ''), 'valor/' + $(this).val()]);
     });
+
 </script>

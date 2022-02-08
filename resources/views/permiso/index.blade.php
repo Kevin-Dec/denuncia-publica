@@ -4,22 +4,19 @@
 
         <x-table_empty>
             @slot('header')
-                    <th>Nº</th>
-                    <th>Nombre permiso</th>
-                    <th>Fecha creacion</th>
-                    <th>Estado</th>
-                    <th>Aciones</th>
+                    <th>Codigo de denuncia</th>
+                    <th>Descripcion</th>
+                    <th>Localidad</th>
+                    <th>Fecha de incidente</th>
             @endslot
 
             @slot('body')
                 @foreach ($Permisos as $item)
                     <tr>
+                        <td> {{$item->perm_codigo}} </td>
                         <td> {{$item->perm_id}} </td>
-                        <td> {{$item->form_nombre}} </td>
-                        <td> {{$item->perm_fecha}} </td>
-                        <td><div class="badge bg-primary text-white rounded-pill">En Proceso</div></td>
-                        <td><button class="btn btn-datatable btn-icon btn-transparent-dark me-2"
-                            onclick="LoadPage('{{route('Home.LPage',[0])}}')"><i class="fas fa-copy text-info"></i></button></td>
+                        <td> {{$fecha}} </td>
+                        <td></td>
                     </tr>
 
                 @endforeach

@@ -133,7 +133,7 @@
             @break
             @case(8)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
-                <textarea class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}' required
+                <textarea class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'   
                     name='campoPregunta[{{ $Pregunta->preg_id }}]'>{{ $Pregunta->perd_respuesta }}</textarea>
             @break
             @case(9)
@@ -217,6 +217,7 @@
         @foreach ($departamento as $Opcion)
             $("#campoPregunta159").append('<option value="{{ $Opcion->DEPA_ID }}">{{ $Opcion->DEPA_NOMBRE }}</option>');
         @endforeach
+        $(document).ready(function () {
             $(document).on('change', '#campoPregunta159', function(e) {
                 console.log('asdsa  ');
                 e.preventDefault();
@@ -229,5 +230,6 @@
                     }
                 });
             });
+        });
 
     </script>

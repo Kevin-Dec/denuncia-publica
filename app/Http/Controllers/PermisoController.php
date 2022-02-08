@@ -17,8 +17,9 @@ class PermisoController extends Controller
 {
     public function index()
     {
-        $Permisos = Permiso::join('formularios as f', 'f.form_id', 'permisos.form_id')->where('permisos.esta_id', '>=', 0)->paginate(20);
-        return view('permiso.index', compact('Permisos'));
+        $fecha = Permiso::join('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('permisos.perm_id = pd.perm_id' and 'pd.preg_id = 163');
+        $Permiso = Permiso::join('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('permisos.perm_id = pd.perm_id')->paginate(20);
+        return view('permiso.index', compact('Permisos','fecha'));
     }
 
     public function FormPermiso()

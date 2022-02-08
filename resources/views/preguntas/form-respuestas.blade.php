@@ -86,8 +86,8 @@
                     $options = DB::select('SELECT opciones.opci_id, opciones.opci_nombre FROM opciones, pregunta_opcion WHERE pregunta_opcion.opci_id = opciones.opci_id AND preg_id = ?', [$idPregunta]);
                 @endphp
                 <select class="form-control {{ $Dependiente }}" id='campoPregunta{{ $idPregunta }}'
-                    name='campoPregunta[{{ $idPregunta }}]'>
-                    <option value="0" selected>Seleccionar</option>
+                    name='campoPregunta[{{ $idPregunta }}]' required>
+                    <option value="0" selected disabled>Seleccionar</option>
                     @foreach ($options as $option)
                         <option value="{{ $option->opci_id }}">{{ $option->opci_nombre }}</option>
                     @endforeach
@@ -151,8 +151,7 @@
                     //array_push($selecciones, $Pregunta->preg_id);
                 @endphp
                 <select multiple class="selectpicker form-control {{ $Dependiente }}"
-                    id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]'
-                    required>
+                    id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]'>
                     <option disabled value="">Seleccionar</option>
                 </select>
             @break
@@ -172,6 +171,17 @@
                     </div>
                 </div>
             @break
+            @case(12)
+            @php $ErrorMessage = 'Complete este campo'; @endphp
+            <input type='email' class='form-control {{ $Dependiente }}{{ $Pregunta->vali_clase }}' pattern =  "^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$"
+                id='campoPregunta{{ $Pregunta->preg_id }}' required placeholder='correo@dominio.com' name='campoPregunta[{{ $Pregunta->preg_id }}]'"
+                min='0' max='10000000' value="{{ $Pregunta->perd_respuesta }} ">
+            @php
+               echo' <script>
+                    validacion();
+                </script>';
+            @endphp
+        @break
             @default
         @break
     @endswitch

@@ -43,14 +43,8 @@ function validacion() {
         $('.placa').mask('P000-000', {
             placeholder: 'P000-000'
         });
-        $('.email').mask('C', {
-            'translation': {
-                C: { pattern: /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/},
-            },
-            placeholder: 'correo@dominio.com'
-        });
          $('.celular').mask('B000-0000', {
-            'translation': {B: {pattern: /[6|7*]/}},
+            'translation': {B: {pattern: /[2|6|7*]/}},
             
             placeholder: '####-####'
         });

@@ -22,7 +22,7 @@ Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nue
 
     Route::get('/get-preguntas-form/{idForm?}/{nuevo?}', [PreguntaController::class, 'GetPreguntasForm'])->name('preguntas-form');
     Route::get('/get-preguntas-hijas/{pregunta?}/{opcion?}/{seccion?}/{loading?}', [PreguntaController::class, 'GetPreguntasHijas'])->name('get-preguntas-hijas');
-
+    Route::get('/get/{DEPA_ID?}', [PreguntaController::class, 'get'])->name('get');
     Route::get('/vista-formulario', [PermisoController::class, 'FormPermiso'])->name('Proyecto.Form');
     Route::get('/ProyectoView', [ProyectoController::class, 'ViewProyectos'])->name('Proyecto.View');
     Route::get('/GetPreguntas/{IdSector?}', [ProyectoController::class, 'GetPreguntasSector'])->name('Proyecto.GetPreguntas');

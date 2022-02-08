@@ -99,11 +99,11 @@
                 <input type='text' class='form-control {{ $Dependiente }}{{ $Pregunta->vali_clase }}'
                     id='campoPregunta{{ $Pregunta->preg_id }}' required name='campoPregunta[{{ $Pregunta->preg_id }}]'
                     min='0' max='10000000' value="{{ $Pregunta->perd_respuesta }}">
-                @php
-                   echo' <script>
-                        validacion();
-                    </script>';
-                @endphp
+                    @php
+                    echo' <script>
+                         validacion();
+                     </script>';
+                 @endphp
             @break
             @case(4)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
@@ -172,46 +172,62 @@
                 </div>
             @break
             @case(12)
-            @php $ErrorMessage = 'Complete este campo'; @endphp
-            <input type='email' class='form-control {{ $Dependiente }}{{ $Pregunta->vali_clase }}' pattern =  "^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$"
-                id='campoPregunta{{ $Pregunta->preg_id }}' required placeholder='correo@dominio.com' name='campoPregunta[{{ $Pregunta->preg_id }}]'"
-                min='0' max='10000000' value="{{ $Pregunta->perd_respuesta }} ">
-            @php
-               echo' <script>
-                    validacion();
-                </script>';
-            @endphp
-        @break
-            @default
-        @break
-    @endswitch
+                @php $ErrorMessage = 'Complete este campo'; @endphp
+                <input type='email' class='form-control {{ $Dependiente }}{{ $Pregunta->vali_clase }}'
+                    pattern="^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$"
+                    id='campoPregunta{{ $Pregunta->preg_id }}' required placeholder='correo@dominio.com'
+                    name='campoPregunta[{{ $Pregunta->preg_id }}]'"
+                    min='0' max='10000000' value=" {{ $Pregunta->perd_respuesta }} ">
+                
+             @break
+                @default
+                @break
+            @endswitch
 
-    <div class="invalid-feedback small">
-        {{ $ErrorMessage }}
-    </div>
+            <div class="invalid-feedback small">
+                {{ $ErrorMessage }}
+            </div>
 
 
-    </div>
+        </div>
 
-    {!! $DivDepende !!}
+        {!! $DivDepende !!}
 
-    @if ($Pregunta->perd_respuesta && $Pregunta->tipe_id == 2)
-        <script>
-            GetHijas('#campoPregunta{{ $Pregunta->preg_id }}', {{ $Pregunta->perd_respuesta }}, 0)
-        </script>
-    @endif
+        @if ($Pregunta->perd_respuesta && $Pregunta->tipe_id == 2)
+            <script>
+                GetHijas('#campoPregunta{{ $Pregunta->preg_id }}', {{ $Pregunta->perd_respuesta }}, 0)
+            </script>
+        @endif
 
-    @php
-    $FormActual = $Pregunta->secc_id;
-
-    if (isset($Pregunta->perd_respuesta)) {
-        $Fill = true;
-    }
-    @endphp
+        @php
+            $FormActual = $Pregunta->secc_id;
+            
+            if (isset($Pregunta->perd_respuesta)) {
+                $Fill = true;
+            }
+        @endphp
 
     @endforeach
     <script>
         if (!$('.tabSection-' + '{{ $Tab - 1 }}').hasClass('disabled')) {
             $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
         }
+    </script>
+    <script>
+        @foreach ($departamento as $Opcion)
+            $("#campoPregunta159").append('<option value="{{ $Opcion->DEPA_ID }}">{{ $Opcion->DEPA_NOMBRE }}</option>');
+        @endforeach
+            $(document).on('change', '#campoPregunta159', function(e) {
+                console.log('asdsa  ');
+                e.preventDefault();
+                let url = "get/" + $('#campoPregunta159').val();
+                $.ajax({
+                    type: "GET",
+                    url: url,
+                    success: function(response) {
+                        $('#campoPregunta192').html(response);
+                    }
+                });
+            });
+
     </script>

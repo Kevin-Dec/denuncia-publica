@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Departamentos;
+use App\Models\Municipios;
 use App\Models\Pregunta;
 use App\Models\PreguntaSeccion;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+
 
 class PreguntaController extends Controller
 {
@@ -24,8 +27,10 @@ class PreguntaController extends Controller
                             ->where('sf.form_id', $idForm)
                             ->get();
 
-        return view('preguntas.form-preguntas', compact('Preguntas'));
-    }
+        $departamento = Departamentos::all();
+
+        return view('preguntas.form-preguntas', compact('Preguntas','departamento'));
+    }   
 
     private function InfoPreguntas($seccion = '', $select = [], $idpreg = 'pa.preg_id'){
 
@@ -45,6 +50,12 @@ class PreguntaController extends Controller
         ->orderBy('preg_orden');
 
     }
+    public function get($DEPA_ID){
+        $departamento = Departamentos::all();
+        $data = Municipios::where('depa_id', $DEPA_ID)->get(['muni_id as clave', 'muni_nombre as valor']);
+
+        return view('helpers.options', compact('data'));
+    }
 
     public function GetPreguntasHijas($pregunta, $opcion, $seccion, $loading){
 
@@ -52,7 +63,7 @@ class PreguntaController extends Controller
         ->where('pa.preg_id', $pregunta)->leftjoin('validaciones as v', 'v.vali_id', 'preguntas.vali_id')->where('pa.opci_id', $opcion)
         ->get(['preguntas.*', DB::raw('0 as secc_id'), 'vali_clase']);
         $hijas = true;       
-
-        return view('preguntas.form-preguntas', compact('Preguntas', 'hijas'));
+        $departamento = Departamentos::all();
+        return view('preguntas.form-preguntas', compact('Preguntas', 'hijas','departamento'));
     }
 }

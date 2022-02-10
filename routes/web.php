@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\AndaController;
 use App\Http\Controllers\PermisoController;
 use App\Http\Controllers\PreguntaController;
 use Illuminate\Support\Facades\Route;
@@ -12,7 +11,6 @@ use App\Http\Controllers\UsuarioController;
 Route::get('/registro', [UsuarioController::class, 'index'])->name('users.index');
 Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nuevo-usuario');
 
-Route::group(['middleware' => ['auth']], function(){
 
     Route::get('/', [HomeController::class, 'Home'])->name('home-home');
 
@@ -23,7 +21,7 @@ Route::group(['middleware' => ['auth']], function(){
 
     Route::get('/get-preguntas-form/{idForm?}/{nuevo?}', [PreguntaController::class, 'GetPreguntasForm'])->name('preguntas-form');
     Route::get('/get-preguntas-hijas/{pregunta?}/{opcion?}/{seccion?}/{loading?}', [PreguntaController::class, 'GetPreguntasHijas'])->name('get-preguntas-hijas');
-
+    Route::get('/get/{DEPA_ID?}', [PreguntaController::class, 'get'])->name('get');
     Route::get('/vista-formulario', [PermisoController::class, 'FormPermiso'])->name('Proyecto.Form');
     Route::get('/ProyectoView', [ProyectoController::class, 'ViewProyectos'])->name('Proyecto.View');
     Route::get('/GetPreguntas/{IdSector?}', [ProyectoController::class, 'GetPreguntasSector'])->name('Proyecto.GetPreguntas');
@@ -35,11 +33,4 @@ Route::group(['middleware' => ['auth']], function(){
 
     Route::get('/form', [ProyectoController::class, 'FunctionName'])->name('form');
     Route::get('/estadisticas', [HomeController::class, 'Estadisticas']);
-
-    Route::get('/anda', [AndaController::class, 'index'])->name('index-anda');
-    Route::get('/anda-orden', [AndaController::class, 'UpdateOrden'])->name('anda-orden');
-    Route::get('/get-preguntas-form-anda/{idForm?}/{codigo?}', [AndaController::class, 'GetPreguntasForm'])->name('preguntas-form-anda');
-    Route::get('/get-preguntas-hijas-anda/{pregunta?}/{opcion?}/{seccion?}/{loading?}', [AndaController::class, 'GetPreguntasHijas'])->name('get-preguntas-hijas-anda');
-    Route::post('/guardar-formulario-anda', [AndaController::class, 'SavePreguntas'])->name('guardar-form-anda');
-});
 

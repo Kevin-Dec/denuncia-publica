@@ -30,6 +30,7 @@
                 <i class="fab fa-youtube"></i>
             </a>
         </li>
+<<<<<<< HEAD
 
 
         <li class="nav-item no-caret d-none d-sm-block d-none me-3 ">
@@ -61,6 +62,8 @@
             </div>
         </li>
 
+=======
+>>>>>>> Eduardo
     </ul>
 
 </nav>

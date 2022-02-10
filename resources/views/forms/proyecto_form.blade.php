@@ -22,14 +22,7 @@
     </div>
 </div>
 <script>
-    @foreach($Forms as $item)
-        @if($item->form_id == $Permiso->form_id)
-            $('#SelectForm').append('<option value="{{$item->form_id}}" selected>{{$item->form_nombre}}</option>');
-            MakeRequestData('{{route('preguntas-form', [$item->form_id, 0])}}', '#divPreguntas' );
-        @else
-            $('#SelectForm').append('<option value="{{$item->form_id}}" >{{$item->form_nombre}}</option>');
-        @endif
-    @endforeach
+  
 
     setUrls("", "{{route('get-preguntas-hijas')}}", "{{route('prem-save-preguntas')}}", "{{route('prem-save-pregunta')}}");
 </script>

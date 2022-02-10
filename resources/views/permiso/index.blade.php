@@ -4,26 +4,22 @@
 
         <x-table_empty>
             @slot('header')
-                    <th>Codigo de denuncia</th>
-                    <th>Descripcion</th>
-                    <th>Localidad</th>
-                    <th>Fecha de incidente</th>
+                <th>Codigo de denuncia</th>
+                <th>Descripcion</th>
+                <th>Localidad</th>
+                <th>Fecha de incidente</th>
             @endslot
 
             @slot('body')
                 @foreach ($Permisos as $item)
-                    <tr>
-                        <td> {{$item->perm_codigo}} </td>
-                        <td> {{$item->perm_id}} </td>
-                        <td> {{$fecha}} </td>
-                        <td></td>
-                    </tr>
-
+                            <tr>
+                                <td> {{ $item->perm_codigo }} </td>
+                                <td> {{ $item->detalle }} </td>
+                                <td> {{ $item->localidad }} </td>
+                                <td> {{ $item->fecha }} </td>
+                            </tr>
                 @endforeach
-
-
             @endslot
         </x-table_empty>
     </div>
 </div>
-

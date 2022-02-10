@@ -14,13 +14,6 @@ use Illuminate\Support\Facades\Session;
 class PreguntaController extends Controller
 {
     public function GetPreguntasForm($idForm, $nuevo = 1){
-
-        if($nuevo){
-            DB::delete('delete from permiso_detalle where perm_id = ?', [Session::get('nuevo-permiso')]);
-        }else{
-            DB::update('update permisos set form_id = ? where usua_id = ? and esta_id = -1', [$idForm, 1]);
-        }
-
         $Preguntas = $this->InfoPreguntas('s.secc_id')
                             ->join('seccion_formulario as sf', 'sf.secc_id', 's.secc_id')
                             ->where('preg_padre', 1)
@@ -28,7 +21,6 @@ class PreguntaController extends Controller
                             ->get();
 
         $departamento = Departamentos::all();
-
         return view('preguntas.form-preguntas', compact('Preguntas','departamento'));
     }   
 
@@ -53,12 +45,10 @@ class PreguntaController extends Controller
     public function get($DEPA_ID){
         $departamento = Departamentos::all();
         $data = Municipios::where('depa_id', $DEPA_ID)->get(['muni_id as clave', 'muni_nombre as valor']);
-
         return view('helpers.options', compact('data'));
     }
 
     public function GetPreguntasHijas($pregunta, $opcion, $seccion, $loading){
-
         $Preguntas = Pregunta::join('pregunta_accion as pa', 'pa.pred_id', 'preguntas.preg_id', 'preguntas.vali_id' )
         ->where('pa.preg_id', $pregunta)->leftjoin('validaciones as v', 'v.vali_id', 'preguntas.vali_id')->where('pa.opci_id', $opcion)
         ->get(['preguntas.*', DB::raw('0 as secc_id'), 'vali_clase']);

@@ -17,9 +17,12 @@ class PermisoController extends Controller
 {
     public function index()
     {
-        $fecha = Permiso::join('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('permisos.perm_id = pd.perm_id' and 'pd.preg_id = 163');
-        $Permiso = Permiso::join('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('permisos.perm_id = pd.perm_id')->paginate(20);
-        return view('permiso.index', compact('Permisos','fecha'));
+        $Permisos = Permiso::Select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'pd.perd_respuesta as localidad', 'pede.perd_respuesta as detalle')
+        ->leftjoin('permiso_detalle as ped', 'ped.perm_id','permisos.perm_id')->where('ped.preg_id', '=',158)
+        ->leftjoin('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('pd.preg_id', '=',159)  
+        ->leftjoin('permiso_detalle as pede', 'pede.perm_id','permisos.perm_id')->where('pede.preg_id', '=',162)
+        ->get();
+        return view('permiso.index', compact('Permisos'));
     }
 
     public function FormPermiso()
@@ -70,15 +73,6 @@ class PermisoController extends Controller
         } catch (\Throwable $th) {
             Log::error($th);
         }
-        // Log::info($request->coordenadas);
-        // DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values(?,?,?,?,?)', [$id, $request->seccion, $valor, Session::get('nuevo-permiso'), 1]);
-        // //
-
-        // if ($request->hasFile('campoPreguntaAdjunto[163]')) {
-
-        // } else {
-        //     Log::error(1);
-        // }
 
         return $this->index();
     }

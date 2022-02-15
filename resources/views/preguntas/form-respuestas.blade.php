@@ -2,54 +2,21 @@
     @if (!isset($hijas))
         @if ($FormActual != $Pregunta->secc_id)
 
-<<<<<<< HEAD
-        <script>
-            $('#cardTab').append(
-                '<a onclick="Quitar(this)" class="nav-item nav-link {{ $FormActual == 0 ? 'active' : 'disabled' }} tabSection-{{ $Tab }}" id="tab-{{ $Pregunta->secc_id }}" href="#pagetabe-{{ $Pregunta->secc_id }}"' +
-=======
             <script>
                 $('#cardTab').append(
                     '<a onclick="Quitar(this)" class="nav-item nav-link {{ $FormActual == 0 ? 'active' : 'disabled' }} tabSection-{{ $Tab }}" id="tab-{{ $Pregunta->secc_id }}" href="#pagetabe-{{ $Pregunta->secc_id }}"' +
->>>>>>> Eduardo
                     'data-bs-toggle="tab" role="tab" aria-selected="true">' +
                     '<div class="wizard-step-icon" id="cardid">{{ $Tab }}</div>' +
                     '<div class="wizard-step-text">' +
                     '<div class="wizard-step-text-name colortexto">{{ $Pregunta->secc_nombre }}</div>' +
                     '</div>' +
-<<<<<<< HEAD
-                '</a>'
-            );
-        </script>
-=======
                     '</a>'
                 );
             </script>
->>>>>>> Eduardo
 
             @if ($FormActual != 0)
                 @csrf
                 <input type="hidden" name="seccion" value="{{ $FormActual }}" class="d-none iseccion">
-<<<<<<< HEAD
-                </form>
-
-                    @if ($Fill)
-                        <script>
-                        $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
-                        $('#FormTab-' + '{{ $Tab - 1}}').addClass('enviado');
-
-                        </script>
-                        @php
-                            $Fill = false;
-                        @endphp
-                    @else
-                        <div class="col-12 m-0 p-0 d-flex justify-content-end align-items-center mt-4 field idSiguiente">
-                            <a type="button" class="next btn bg-primary p-2 rounded-2 text-center justify-content-end btnNext"
-                                style="color: white" tabItem="{{ $Tab - 1 }}" id="tabboton">
-                                Siguiente&nbsp;&nbsp; <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    @endif
-=======
                 </div>
 
                 @if ($Fill)
@@ -70,7 +37,6 @@
                         </a>
                     </div>
                 @endif
->>>>>>> Eduardo
                 </div>
             @endif
 
@@ -78,11 +44,7 @@
 
             <div class="card-body form-outer tab-pane fade tabPage-{{ $Tab }} {{ $FormActual == 0 ? ' show active' : '' }}"
                 id="pagetabe-{{ $Pregunta->secc_id }}" role="tabpanel">
-<<<<<<< HEAD
-                <form id="FormTab-{{ $Tab }}" class="formSecundario row" novalidate
-=======
                 <div id="FormTab-{{ $Tab }}" class="formSecundario row" novalidate
->>>>>>> Eduardo
                     seccion="{{ $Pregunta->secc_id }}">
                     @php
                         $Tab++;
@@ -94,22 +56,14 @@
         $DivDepende = '';
         $Dependiente = '';
         $ErrorMessage = '';
-<<<<<<< HEAD
-
-=======
         
->>>>>>> Eduardo
         if ($Pregunta->DEPENDE > 0) {
             $DivDepende = '<div class="col-12 ml-10" id="contenedor' . $Pregunta->preg_id . '"></div>';
             $Dependiente = 'dependiente';
         }
     @endphp
 
-<<<<<<< HEAD
-    <div class="col-sm-12 col-xl-6 col-md-6 m-0 row mt-3 form-outer" >
-=======
     <div class="col-sm-12 col-xl-6 col-md-6 m-0 row mt-3 form-outer">
->>>>>>> Eduardo
         <div class="col-12 m-0 p-0 d-flex justify-content-between align-items-center" id="hija">
             <span class="text-black black small mt-1 jutify-content-end">{{ $Pregunta->preg_nombre }}</span>
             <div type="button" class="btn bg-info p-2 rounded-0 text-center justify-content-end"

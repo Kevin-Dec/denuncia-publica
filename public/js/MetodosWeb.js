@@ -129,6 +129,26 @@ function ReplaceData(Url, ItemReplace, HideLoad = false, ModalName = '', type = 
     }
 }
 
+function SetDataResult(ItemReplace, accion, response) {
+    switch (accion) {
+        case 0:
+            $(ItemReplace).append(response);
+            break;
+        case 1:
+            location.reload();
+            break;
+        case 2:
+            $(ItemReplace).html(response);
+            break;
+        case 3:
+            $(ItemReplace).replaceWith(response);
+            break;
+        case 4:
+            location.replace(response);
+            break;
+    }
+}
+
 function ErrorRequest(response) {
     // console.log(response);
     Swal.close();

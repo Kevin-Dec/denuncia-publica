@@ -17,9 +17,10 @@ class PermisoController extends Controller
 {
     public function index()
     {
-        $Permisos = Permiso::Select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'pd.perd_respuesta as localidad', 'pede.perd_respuesta as detalle')
+        $Permisos = Permiso::Select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle')
         ->leftjoin('permiso_detalle as ped', 'ped.perm_id','permisos.perm_id')->where('ped.preg_id', '=',158)
-        ->leftjoin('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('pd.preg_id', '=',159)  
+        ->leftjoin('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('pd.preg_id', '=',159)
+        ->leftjoin('departamento as dpt','pd.perd_respuesta','dpt.DEPA_ID')
         ->leftjoin('permiso_detalle as pede', 'pede.perm_id','permisos.perm_id')->where('pede.preg_id', '=',162)
         ->get();
         return view('permiso.index', compact('Permisos'));

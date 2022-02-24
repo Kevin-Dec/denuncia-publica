@@ -22,7 +22,7 @@
                 <div class="collapse show" id="collapseDashboards" data-bs-parent="#accordionSidenav">
                     <nav class="sidenav-menu-nested nav accordion" id="accordionSidenavPages">
                         <a class="nav-link " href="{{route('home-home')}}" >Información y estadisticas</a>
-                        <a class="nav-link " href="#" onclick="LoadPage('{{route('permisos.index')}}')" >Estado de denuncias</a>
+                        <a class="nav-link " href="#" onclick="LoadPage('{{route('listar-denuncias')}}')" >Estado de denuncias</a>
                         <a class="nav-link " href="#" onclick="LoadPage('{{route('Proyecto.Form')}}')">Ingresa tu denuncia</a>
                        <!-- <a class="nav-link " href="#" onclick="LoadPage('{{route('Home.LPage',[0])}}')">Seguimiento de Permiso</a> -->
                     </nav>

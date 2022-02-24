@@ -15,15 +15,20 @@ use Illuminate\Support\Facades\Session;
 
 class PermisoController extends Controller
 {
-    public function index()
+    public function index($Palabra = '')
     {
-        $Permisos = Permiso::Select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle')
-        ->leftjoin('permiso_detalle as ped', 'ped.perm_id','permisos.perm_id')->where('ped.preg_id', '=',158)
-        ->leftjoin('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('pd.preg_id', '=',159)
+        $Permisos = Permiso::select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle', 'estg.estg_nombre as estado')
+        ->leftjoin('permiso_detalle as ped', 'ped.perm_id','permisos.perm_id')
+        ->leftjoin('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')
         ->leftjoin('departamento as dpt','pd.perd_respuesta','dpt.DEPA_ID')
-        ->leftjoin('permiso_detalle as pede', 'pede.perm_id','permisos.perm_id')->where('pede.preg_id', '=',162)
-        ->get();
-        return view('permiso.index', compact('Permisos'));
+        ->leftjoin('estados as est','permisos.esta_id','est.esta_id')
+        ->leftjoin('estado_general as estg','estg.estg_id','est.estg_id')
+        ->leftjoin('permiso_detalle as pede', 'pede.perm_id','permisos.perm_id')
+        ->where('pede.preg_id', '=',162)
+        ->where('pd.preg_id', '=',159)
+        ->where('ped.preg_id', '=',158)
+        ->where('permisos.perm_codigo', 'like', "%$Palabra%")->paginate(20);
+        return $Permisos->withPath(route('buscar-denuncia'));
     }
 
     public function FormPermiso()
@@ -36,7 +41,18 @@ class PermisoController extends Controller
 
         return view('permiso.form_proyecto', compact('Info', 'Forms',));
     }
-
+    public function Listar($Palabra = '')
+    {
+        $Permisos = $this->index();
+        Log::alert($Permisos);
+        return view('permiso.index', compact('Permisos'));
+    }
+    public function Buscar($Palabra = '')
+    {
+        $Permisos = $this->index($Palabra);
+        Log::alert($Permisos);
+        return view('permiso.data', compact('Permisos'));
+    }
 
     public function GuardarPermiso(Request $request)
     {

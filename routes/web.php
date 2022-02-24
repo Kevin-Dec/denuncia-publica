@@ -30,7 +30,9 @@ Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nue
     Route::post('/guardar-permiso', [PermisoController::class, 'GuardarPermiso'])->name('guardar-permiso');
 
     Route::get('/Permiso-form', [ProyectoController::class, 'PermisosForm'])->name('permisos.form');
-    Route::get('/permisos', [PermisoController::class, 'index'])->name('permisos.index');
+    Route::get('/permisos/{Id?}', [PermisoController::class, 'index'])->name('permisos.index');
+    Route::get('/listar/}', [PermisoController::class, 'listar'])->name('listar-denuncias');
+    Route::get('/buscar/{Id?}', [PermisoController::class, 'Buscar'])->name('buscar-denuncia');
 
     Route::get('/form', [ProyectoController::class, 'FunctionName'])->name('form');
     Route::get('/estadisticas', [HomeController::class, 'Estadisticas']);

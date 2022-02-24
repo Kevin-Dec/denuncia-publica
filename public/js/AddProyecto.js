@@ -15,7 +15,7 @@ var lat, lng;
 var coordenadas;
 
 
-$("body").on("change", ".dependiente", function () {
+$("body").on("change", ".dependiente", function() {
 
     let idOpcion = $(this).val();
 
@@ -43,9 +43,9 @@ function validacion() {
         $('.placa').mask('P000-000', {
             placeholder: 'P000-000'
         });
-         $('.celular').mask('B000-0000', {
-            'translation': {B: {pattern: /[2|6|7*]/}},
-            
+        $('.celular').mask('B000-0000', {
+            'translation': { B: { pattern: /[2|6|7*]/ } },
+
             placeholder: '####-####'
         });
     } catch (error) {
@@ -91,8 +91,24 @@ function initMap(id) {
 
         lat = ping.getPosition().lat();
         lng = ping.getPosition().lng();
+        var latlng = {
+            lat: ping.getPosition().lat(),
+            lng: ping.getPosition().lng()
+        };
         coordenadas = `${lat},${lng}`;
         $(`#campoPregunta${id}`).val(coordenadas);
+        var geocoder = new google.maps.Geocoder;
+        geocoder.geocode({
+                'location': latlng
+            }, function(results, status) {
+                if (status === google.maps.GeocoderStatus.OK) {
+                    if (results[1]) {
+                        console.log(results[1].formatted_address);
+                    }
+                }
+            }
+
+        )
     });
 
     var radioBase = new google.maps.Circle({
@@ -143,7 +159,7 @@ function VerificarProyecto(Url, IdForm) {
     $('input').prop('required', true);
     var formS = $('.formSecundario');
     var form = $(IdForm)[0];
-    $(formS).each(function (items_list) {
+    $(formS).each(function(items_list) {
 
         if (!formS[items_list].checkValidity()) {
             let seccion = $(formS[items_list]).attr('seccion');

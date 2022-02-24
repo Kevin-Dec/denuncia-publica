@@ -33,6 +33,7 @@ Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nue
     Route::get('/permisos/{Id?}', [PermisoController::class, 'index'])->name('permisos.index');
     Route::get('/listar/}', [PermisoController::class, 'listar'])->name('listar-denuncias');
     Route::get('/buscar/{Id?}', [PermisoController::class, 'Buscar'])->name('buscar-denuncia');
+    Route::get('/validarmun/{Mun}',[PermisoController::class,'ValidarMunDep'])->name('validarMunicipio');
 
     Route::get('/form', [ProyectoController::class, 'FunctionName'])->name('form');
     Route::get('/estadisticas', [HomeController::class, 'Estadisticas']);

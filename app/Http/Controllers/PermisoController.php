@@ -47,6 +47,10 @@ class PermisoController extends Controller
         Log::alert($Permisos);
         return view('permiso.index', compact('Permisos'));
     }
+    public function ValidarMunDep($mun)
+    {
+        Log::alert($mun);
+    }
     public function Buscar($Palabra = '')
     {
         $Permisos = $this->index($Palabra);

@@ -63,6 +63,22 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
 }
 
 // initMap();
+function realizaProceso(valorCaja1) {
+    var parametros = {
+        "valorCaja1": valorCaja1
+    };
+    $.ajax({
+        data: parametros,
+        url: 'validarMunicipio' + valorCaja1,
+        type: 'get',
+        success: function() {
+            alert("Sirve");
+        },
+        error: function() {
+            alert("No sirve");
+        }
+    });
+}
 
 function initMap(id) {
 
@@ -76,6 +92,7 @@ function initMap(id) {
     });
 
     map.addListener("click", (e) => {
+        $(`#campoPregunta${id}`).val(' ');
         if (ping) {
             ping.setMap(null);
         }
@@ -96,20 +113,29 @@ function initMap(id) {
             lng: ping.getPosition().lng()
         };
         coordenadas = `${lat},${lng}`;
-        $(`#campoPregunta${id}`).val(coordenadas);
         var geocoder = new google.maps.Geocoder;
         geocoder.geocode({
                 'location': latlng
             }, function(results, status) {
                 if (status === google.maps.GeocoderStatus.OK) {
                     if (results[1]) {
-                        console.log(results[1].formatted_address);
+                        if (results[1].address_components[1].long_name != 'El Salvador') {
+                            console.log(results[1].address_components[1].long_name);
+                            $(`#campoPregunta${id}`).val(coordenadas);
+
+                            this.realizaProceso(results[1].address_components[1].long_name);
+                        } else {
+                            alert("Ingrese un punto valido");
+                        }
                     }
                 }
             }
 
+
         )
     });
+
+
 
     var radioBase = new google.maps.Circle({
         // strokeColor: '#FF0000',

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DetallePermiso;
+use App\Models\Departamentos;
 use App\Models\Formulario;
+use App\Models\Municipios;
 use App\Models\Permiso;
 use App\Models\Sucursal;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -18,16 +18,16 @@ class PermisoController extends Controller
     public function index($Palabra = '')
     {
         $Permisos = Permiso::select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle', 'estg.estg_nombre as estado')
-        ->leftjoin('permiso_detalle as ped', 'ped.perm_id','permisos.perm_id')
-        ->leftjoin('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')
-        ->leftjoin('departamento as dpt','pd.perd_respuesta','dpt.DEPA_ID')
-        ->leftjoin('estados as est','permisos.esta_id','est.esta_id')
-        ->leftjoin('estado_general as estg','estg.estg_id','est.estg_id')
-        ->leftjoin('permiso_detalle as pede', 'pede.perm_id','permisos.perm_id')
-        ->where('pede.preg_id', '=',162)
-        ->where('pd.preg_id', '=',159)
-        ->where('ped.preg_id', '=',158)
-        ->where('permisos.perm_codigo', 'like', "%$Palabra%")->paginate(20);
+            ->leftjoin('permiso_detalle as ped', 'ped.perm_id', 'permisos.perm_id')
+            ->leftjoin('permiso_detalle as pd', 'pd.perm_id', 'permisos.perm_id')
+            ->leftjoin('departamento as dpt', 'pd.perd_respuesta', 'dpt.DEPA_ID')
+            ->leftjoin('estados as est', 'permisos.esta_id', 'est.esta_id')
+            ->leftjoin('estado_general as estg', 'estg.estg_id', 'est.estg_id')
+            ->leftjoin('permiso_detalle as pede', 'pede.perm_id', 'permisos.perm_id')
+            ->where('pede.preg_id', '=', 162)
+            ->where('pd.preg_id', '=', 159)
+            ->where('ped.preg_id', '=', 158)
+            ->where('permisos.perm_codigo', 'like', "%$Palabra%")->paginate(20);
         return $Permisos->withPath(route('buscar-denuncia'));
     }
 
@@ -39,7 +39,7 @@ class PermisoController extends Controller
 
         Session::put('nuevo-permiso', 1);
 
-        return view('permiso.form_proyecto', compact('Info', 'Forms',));
+        return view('permiso.form_proyecto', compact('Info', 'Forms', ));
     }
     public function Listar($Palabra = '')
     {
@@ -49,7 +49,15 @@ class PermisoController extends Controller
     }
     public function ValidarMunDep($mun)
     {
-        Log::alert($mun);
+        $muni = Municipios::all()->where('muni_nombre', '=', $mun)->first();
+        $depa = Departamentos::all()->where('DEPA_ID', '=', $muni->depa_id)->first();
+        if ($muni) {
+             return response()->json(
+                 ['municipio'=>$muni->muni_nombre,
+                 'departamento'=>$depa->DEPA_NOMBRE]
+             );   
+        }
+
     }
     public function Buscar($Palabra = '')
     {
@@ -81,7 +89,7 @@ class PermisoController extends Controller
             }
 
             $request->validate([
-                'campoPreguntaAdjunto' => 'required'
+                'campoPreguntaAdjunto' => 'required',
             ]);
 
             $files = $request->file('campoPreguntaAdjunto')[163];

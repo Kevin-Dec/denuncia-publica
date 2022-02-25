@@ -180,6 +180,20 @@
                     min='0' max='10000000' value=" {{ $Pregunta->perd_respuesta }} ">
                 
              @break
+             @case(13)
+             <div class="input-group p-0">
+                 <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'
+                     name='campoPregunta[{{ $Pregunta->preg_id }}]' required readonly>
+                 
+             </div>
+         @break
+         @case(14)
+         <div class="input-group p-0">
+             <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'
+                 name='campoPregunta[{{ $Pregunta->preg_id }}]' required readonly>
+             
+         </div>
+     @break
                 @default
                 @break
             @endswitch

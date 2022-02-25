@@ -67,17 +67,7 @@ function realizaProceso(valorCaja1) {
     var parametros = {
         "valorCaja1": valorCaja1
     };
-    $.ajax({
-        data: parametros,
-        url: 'validarMunicipio' + valorCaja1,
-        type: 'get',
-        success: function() {
-            alert("Sirve");
-        },
-        error: function() {
-            alert("No sirve");
-        }
-    });
+
 }
 
 function initMap(id) {
@@ -93,6 +83,8 @@ function initMap(id) {
 
     map.addListener("click", (e) => {
         $(`#campoPregunta${id}`).val(' ');
+        $(`#campoPregunta159`).val(' ');
+        $(`#campoPregunta192`).val(' ');
         if (ping) {
             ping.setMap(null);
         }
@@ -119,14 +111,20 @@ function initMap(id) {
             }, function(results, status) {
                 if (status === google.maps.GeocoderStatus.OK) {
                     if (results[1]) {
-                        if (results[1].address_components[1].long_name != 'El Salvador') {
-                            console.log(results[1].address_components[1].long_name);
-                            $(`#campoPregunta${id}`).val(coordenadas);
 
-                            this.realizaProceso(results[1].address_components[1].long_name);
-                        } else {
-                            alert("Ingrese un punto valido");
-                        }
+                        $.ajax({
+                            url: 'validarmun/' + results[1].address_components[1].long_name,
+                            type: 'get',
+                            success: function(data) {
+                                console.log();
+                                $(`#campoPregunta${id}`).val(coordenadas);
+                                $(`#campoPregunta159`).val(data.departamento);
+                                $(`#campoPregunta192`).val(data.municipio);
+                            },
+                            error: function() {
+                                alert("Ingrese un punto valido");
+                            }
+                        });
                     }
                 }
             }
@@ -159,27 +157,6 @@ function MostrarMapa(id) {
     initMap(id);
 }
 
-// function initMap() {
-//     map = new google.maps.Map(document.getElementById('map'), {
-//       zoom: 20,
-//       center: {lat:13.708425, lng: -88.927586},
-//       mapTypeId: 'hybrid'
-//     });
-
-//     map.addListener("click", (e) => {    
-//       placeMarkerAndPanTo(e.latLng, map);
-//     });
-//   }
-
-//   function placeMarkerAndPanTo(latLng, map) {
-//     new google.maps.Marker({
-//       position: latLng,
-//       map,
-//     });
-//     map.panTo(latLng);
-//     console.log(latLng);
-//   }
-
 function VerificarProyecto(Url, IdForm) {
 
     $('input').prop('required', true);
@@ -205,36 +182,7 @@ function VerificarProyecto(Url, IdForm) {
 }
 
 function SendInfoForm(Url, IdForm) {
-
     window.location.href = Url;
-    /*LoadingAlert();
-    var Form = $(IdForm)[0];
-    var FormSend = new FormData(Form);
-
-    $.ajax({
-        type: "GET",
-        url: Url,
-        data: FormSend,
-        cache: false,
-        processData: false,
-        contentType: false,
-        timeout: 800000,
-        async: true,
-        success: function(response) {
-            ShowAlert('Exito', 'El proceso se ha realizado correctamente','success', false);
-
-        },
-        error: function(response){
-            console.log(response);
-            let r = jQuery.parseJSON(response.responseText);
-            if(r.message.includes('^')){
-                ShowAlert('Error', r.message.replace('^',''),'error');
-            }else{
-                ShowAlert('Error', 'Ocurrio un error al procesar la solicitud.','error');
-            }
-            return false;
-        }
-    }); */
 }
 
 

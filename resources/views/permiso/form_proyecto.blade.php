@@ -2,28 +2,6 @@
     <div class="card-body">
         @csrf
         <div class="col-12 mb-2">
-            {{-- <div class="small text-justify">
-                <b><span class="black">Dibuje el area del terreno donde estará ubicado su proyecto marcando en
-                        el mapa los puntos colindantes.</span>
-                    <span class="text-danger"> Si desea corregir el area, simplemente vuelva a dibujar en el mapa y
-                        automaticamente se borrará el anterior</span></b>
-            </div>
-            <div id="map" variable="#coordenadas"></div>
-            <input name="coordenadas" id="coordenadas" type="hidden"> --}}
-            {{-- <div class="small text-justify mt-1 mb-1">
-                <b>
-                    <span id="AreaProyecto" class="text-green">s</span>
-                </b>
-            </div> --}}
-            <div class="col-12 p-0 m-0">
-                <textarea name="CoordenadasVigea" type="text" class="form-control mt-2 d-none"
-                    id="CoordenadasVigea"></textarea>
-                <div class="invalid-feedback small">
-                    Selecciona la ubicación en el mapa
-                </div>
-            </div>
-        </div>
-
 
         <style>
             .scrolling-wrapper {

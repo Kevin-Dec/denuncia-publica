@@ -227,23 +227,3 @@
             $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
         }
     </script>
-    <script>
-        @foreach ($departamento as $Opcion)
-            $("#campoPregunta159").append('<option value="{{ $Opcion->DEPA_ID }}">{{ $Opcion->DEPA_NOMBRE }}</option>');
-        @endforeach
-        $(document).ready(function () {
-            $(document).on('change', '#campoPregunta159', function(e) {
-                console.log('asdsa  ');
-                e.preventDefault();
-                let url = "get/" + $('#campoPregunta159').val();
-                $.ajax({
-                    type: "GET",
-                    url: url,
-                    success: function(response) {
-                        $('#campoPregunta192').html(response);
-                    }
-                });
-            });
-        });
-
-    </script>

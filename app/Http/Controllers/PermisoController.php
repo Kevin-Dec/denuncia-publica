@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Departamentos;
 use App\Models\Formulario;
+use App\Models\Departamentos;
 use App\Models\Municipios;
 use App\Models\Permiso;
 use App\Models\Sucursal;
@@ -75,7 +75,7 @@ class PermisoController extends Controller
             $Permiso = new Permiso();
             $Permiso->form_id = 15;
             $Permiso->perm_fecha = date("Y-m-d H:i:s");
-            $Permiso->esta_id = 19;
+            $Permiso->esta_id = 1;
             $Permiso->perm_codigo = $perm_id;
             $Permiso->save();
             $id_perm = $Permiso->perm_id;

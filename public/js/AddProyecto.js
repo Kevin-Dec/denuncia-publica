@@ -63,12 +63,7 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
 }
 
 // initMap();
-function realizaProceso(valorCaja1) {
-    var parametros = {
-        "valorCaja1": valorCaja1
-    };
 
-}
 
 function initMap(id) {
 

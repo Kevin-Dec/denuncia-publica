@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DetallePermiso;
 use App\Models\Formulario;
+use App\Models\Departamentos;
+use App\Models\Municipios;
 use App\Models\Permiso;
 use App\Models\Sucursal;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -15,14 +15,23 @@ use Illuminate\Support\Facades\Session;
 
 class PermisoController extends Controller
 {
-    public function index()
+    public function index($Palabra = '')
     {
-        $Permisos = Permiso::Select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'pd.perd_respuesta as localidad', 'pede.perd_respuesta as detalle')
-        ->leftjoin('permiso_detalle as ped', 'ped.perm_id','permisos.perm_id')->where('ped.preg_id', '=',158)
-        ->leftjoin('permiso_detalle as pd', 'pd.perm_id','permisos.perm_id')->where('pd.preg_id', '=',159)  
-        ->leftjoin('permiso_detalle as pede', 'pede.perm_id','permisos.perm_id')->where('pede.preg_id', '=',162)
-        ->get();
-        return view('permiso.index', compact('Permisos'));
+        $Permisos = Permiso::select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle', 'estg.estg_nombre as estado')
+            ->leftjoin('permiso_detalle as ped', 'ped.perm_id', 'permisos.perm_id')
+            ->leftjoin('permiso_detalle as pd', 'pd.perm_id', 'permisos.perm_id')
+            ->leftjoin('departamento as dpt', 'pd.perd_respuesta', 'dpt.DEPA_ID')
+            ->leftjoin('estados as est', 'permisos.esta_id', 'est.esta_id')
+            ->leftjoin('estado_general as estg', 'estg.estg_id', 'est.estg_id')
+            ->leftjoin('permiso_detalle as pede', 'pede.perm_id', 'permisos.perm_id')
+            ->where('pede.preg_id', '=', 162)
+            ->where('pd.preg_id', '=', 159)
+            ->where('ped.preg_id', '=', 158)
+            ->where('permisos.perm_codigo', 'like', "%$Palabra%")
+            ->where('permisos.esta_id','>',1)
+            ->where('permisos.esta_id','!=',19)
+            ->paginate(20);
+        return $Permisos->withPath(route('buscar-denuncia'));
     }
 
     public function FormPermiso()
@@ -33,9 +42,32 @@ class PermisoController extends Controller
 
         Session::put('nuevo-permiso', 1);
 
-        return view('permiso.form_proyecto', compact('Info', 'Forms',));
+        return view('permiso.form_proyecto', compact('Info', 'Forms', ));
     }
+    public function Listar($Palabra = '')
+    {
+        $Permisos = $this->index();
+        Log::alert($Permisos);
+        return view('permiso.index', compact('Permisos'));
+    }
+    public function ValidarMunDep($mun)
+    {
+        $muni = Municipios::all()->where('muni_nombre', '=', $mun)->first();
+        $depa = Departamentos::all()->where('DEPA_ID', '=', $muni->depa_id)->first();
+        if ($muni) {
+             return response()->json(
+                 ['municipio'=>$muni->muni_nombre,
+                 'departamento'=>$depa->DEPA_NOMBRE]
+             );   
+        }
 
+    }
+    public function Buscar($Palabra = '')
+    {
+        $Permisos = $this->index($Palabra);
+        Log::alert($Permisos);
+        return view('permiso.data', compact('Permisos'));
+    }
 
     public function GuardarPermiso(Request $request)
     {
@@ -46,7 +78,7 @@ class PermisoController extends Controller
             $Permiso = new Permiso();
             $Permiso->form_id = 15;
             $Permiso->perm_fecha = date("Y-m-d H:i:s");
-            $Permiso->esta_id = 19;
+            $Permiso->esta_id = 1;
             $Permiso->perm_codigo = $perm_id;
             $Permiso->save();
             $id_perm = $Permiso->perm_id;
@@ -60,7 +92,7 @@ class PermisoController extends Controller
             }
 
             $request->validate([
-                'campoPreguntaAdjunto' => 'required'
+                'campoPreguntaAdjunto' => 'required',
             ]);
 
             $files = $request->file('campoPreguntaAdjunto')[163];

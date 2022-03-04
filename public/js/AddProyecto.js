@@ -15,7 +15,7 @@ var lat, lng;
 var coordenadas;
 
 
-$("body").on("change", ".dependiente", function () {
+$("body").on("change", ".dependiente", function() {
 
     let idOpcion = $(this).val();
 
@@ -43,9 +43,9 @@ function validacion() {
         $('.placa').mask('P000-000', {
             placeholder: 'P000-000'
         });
-         $('.celular').mask('B000-0000', {
-            'translation': {B: {pattern: /[2|6|7*]/}},
-            
+        $('.celular').mask('B000-0000', {
+            'translation': { B: { pattern: /[2|6|7*]/ } },
+
             placeholder: '####-####'
         });
     } catch (error) {
@@ -64,6 +64,7 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
 
 // initMap();
 
+
 function initMap(id) {
 
     map = new google.maps.Map(document.getElementById('map'), {
@@ -76,6 +77,9 @@ function initMap(id) {
     });
 
     map.addListener("click", (e) => {
+        $(`#campoPregunta${id}`).val(' ');
+        $(`#campoPregunta159`).val(' ');
+        $(`#campoPregunta192`).val(' ');
         if (ping) {
             ping.setMap(null);
         }
@@ -91,9 +95,40 @@ function initMap(id) {
 
         lat = ping.getPosition().lat();
         lng = ping.getPosition().lng();
+        var latlng = {
+            lat: ping.getPosition().lat(),
+            lng: ping.getPosition().lng()
+        };
         coordenadas = `${lat},${lng}`;
-        $(`#campoPregunta${id}`).val(coordenadas);
+        var geocoder = new google.maps.Geocoder;
+        geocoder.geocode({
+                'location': latlng
+            }, function(results, status) {
+                if (status === google.maps.GeocoderStatus.OK) {
+                    if (results[1]) {
+
+                        $.ajax({
+                            url: 'validarmun/' + results[1].address_components[1].long_name,
+                            type: 'get',
+                            success: function(data) {
+                                console.log();
+                                $(`#campoPregunta${id}`).val(coordenadas);
+                                $(`#campoPregunta159`).val(data.departamento);
+                                $(`#campoPregunta192`).val(data.municipio);
+                            },
+                            error: function() {
+                                alert("Ingrese un punto valido");
+                            }
+                        });
+                    }
+                }
+            }
+
+
+        )
     });
+
+
 
     var radioBase = new google.maps.Circle({
         // strokeColor: '#FF0000',
@@ -117,33 +152,12 @@ function MostrarMapa(id) {
     initMap(id);
 }
 
-// function initMap() {
-//     map = new google.maps.Map(document.getElementById('map'), {
-//       zoom: 20,
-//       center: {lat:13.708425, lng: -88.927586},
-//       mapTypeId: 'hybrid'
-//     });
-
-//     map.addListener("click", (e) => {    
-//       placeMarkerAndPanTo(e.latLng, map);
-//     });
-//   }
-
-//   function placeMarkerAndPanTo(latLng, map) {
-//     new google.maps.Marker({
-//       position: latLng,
-//       map,
-//     });
-//     map.panTo(latLng);
-//     console.log(latLng);
-//   }
-
 function VerificarProyecto(Url, IdForm) {
 
     $('input').prop('required', true);
     var formS = $('.formSecundario');
     var form = $(IdForm)[0];
-    $(formS).each(function (items_list) {
+    $(formS).each(function(items_list) {
 
         if (!formS[items_list].checkValidity()) {
             let seccion = $(formS[items_list]).attr('seccion');
@@ -163,36 +177,7 @@ function VerificarProyecto(Url, IdForm) {
 }
 
 function SendInfoForm(Url, IdForm) {
-
     window.location.href = Url;
-    /*LoadingAlert();
-    var Form = $(IdForm)[0];
-    var FormSend = new FormData(Form);
-
-    $.ajax({
-        type: "GET",
-        url: Url,
-        data: FormSend,
-        cache: false,
-        processData: false,
-        contentType: false,
-        timeout: 800000,
-        async: true,
-        success: function(response) {
-            ShowAlert('Exito', 'El proceso se ha realizado correctamente','success', false);
-
-        },
-        error: function(response){
-            console.log(response);
-            let r = jQuery.parseJSON(response.responseText);
-            if(r.message.includes('^')){
-                ShowAlert('Error', r.message.replace('^',''),'error');
-            }else{
-                ShowAlert('Error', 'Ocurrio un error al procesar la solicitud.','error');
-            }
-            return false;
-        }
-    }); */
 }
 
 

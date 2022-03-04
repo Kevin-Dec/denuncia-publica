@@ -180,6 +180,20 @@
                     min='0' max='10000000' value=" {{ $Pregunta->perd_respuesta }} ">
                 
              @break
+             @case(13)
+             <div class="input-group p-0">
+                 <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'
+                     name='campoPregunta[{{ $Pregunta->preg_id }}]' required readonly>
+                 
+             </div>
+         @break
+         @case(14)
+         <div class="input-group p-0">
+             <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'
+                 name='campoPregunta[{{ $Pregunta->preg_id }}]' required readonly>
+             
+         </div>
+     @break
                 @default
                 @break
             @endswitch
@@ -212,24 +226,4 @@
         if (!$('.tabSection-' + '{{ $Tab - 1 }}').hasClass('disabled')) {
             $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
         }
-    </script>
-    <script>
-        @foreach ($departamento as $Opcion)
-            $("#campoPregunta159").append('<option value="{{ $Opcion->DEPA_ID }}">{{ $Opcion->DEPA_NOMBRE }}</option>');
-        @endforeach
-        $(document).ready(function () {
-            $(document).on('change', '#campoPregunta159', function(e) {
-                console.log('asdsa  ');
-                e.preventDefault();
-                let url = "get/" + $('#campoPregunta159').val();
-                $.ajax({
-                    type: "GET",
-                    url: url,
-                    success: function(response) {
-                        $('#campoPregunta192').html(response);
-                    }
-                });
-            });
-        });
-
     </script>

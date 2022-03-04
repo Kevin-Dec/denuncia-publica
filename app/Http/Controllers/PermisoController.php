@@ -27,7 +27,10 @@ class PermisoController extends Controller
             ->where('pede.preg_id', '=', 162)
             ->where('pd.preg_id', '=', 159)
             ->where('ped.preg_id', '=', 158)
-            ->where('permisos.perm_codigo', 'like', "%$Palabra%")->paginate(20);
+            ->where('permisos.perm_codigo', 'like', "%$Palabra%")
+            ->where('permisos.esta_id','>',1)
+            ->where('permisos.esta_id','!=',19)
+            ->paginate(20);
         return $Permisos->withPath(route('buscar-denuncia'));
     }
 

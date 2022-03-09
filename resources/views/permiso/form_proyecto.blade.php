@@ -26,8 +26,8 @@
 <script src="{{ asset('js/AddProyecto.js') }}"></script>
 
 
-<script async defer
-src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtnptXpvCUU&signed_in=true&libraries=drawing&callback=initMap">
+<script async
+src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtnptXpvCUU&signed_in=true&libraries=drawing">
 </script>
 
 <script>

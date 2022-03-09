@@ -25,18 +25,17 @@ $("body").on("change", ".dependiente", function() {
 });
 
 function GetHijas(item, Opcion, loading = 1) {
-
     let idItem = $(item).attr("id");
     var idPregunta = idItem.replace("campoPregunta", "");
     $("#contenedor" + idPregunta).html('<div class="spinner-border text-warning small mt-1" role="status"></div>');
     let url = urlPreguntas + "/" + idPregunta + '/' + Opcion + '/' + $(item).closest('form').attr('seccion') + '/' + loading;
+    console.log(url);
     $("#contenedor" + idPregunta).load(url);
 
 }
 
 function validacion() {
     try {
-        console.log("Entra");
         $('.dui').mask('00000000-0', {
             placeholder: '000000000-0'
         });
@@ -55,7 +54,6 @@ function validacion() {
 }
 
 function setUrls(urlanalisis, urlpreguntas, urls, url) {
-    console.log(urls, url);
     urlAnalisis = urlanalisis;
     urlPreguntas = urlpreguntas;
     Urls = urls;
@@ -66,7 +64,6 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
 
 
 function initMap(id) {
-
     map = new google.maps.Map(document.getElementById('map'), {
         center: {
             lat: 13.708425,
@@ -75,7 +72,7 @@ function initMap(id) {
         zoom: 9,
         mapTypeId: 'hybrid'
     });
-
+    console.log(lat + " " + lng);
     map.addListener("click", (e) => {
         $(`#campoPregunta${id}`).val(' ');
         $(`#campoPregunta159`).val(' ');

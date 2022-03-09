@@ -62,9 +62,6 @@
     <script src="{{asset('js/dragndrop.js')}}"></script>
 
 
-    <script>
-        setUrls("", "{{route('get-preguntas-hijas')}}");
-    </script>
 
     @yield('scripts')
 

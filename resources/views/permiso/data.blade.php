@@ -14,4 +14,4 @@
         </td>
     </tr>
 @endforelse
-@include('permiso.paginador', ['Datos' => $Permisos])
+@include('permiso.paginador', ['Datos' => $Permisos, 'cols'=>7])

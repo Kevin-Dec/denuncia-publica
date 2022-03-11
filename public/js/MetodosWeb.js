@@ -6,23 +6,24 @@ function LoadPage(url) {
     MakeRequestData(url, '#bodyContent', true);
 }
 
-$("body").on("click", ".page-link", function (event) {
+$("body").on("click", ".page-link", function(event) {
 
     event.preventDefault();
-    ReplaceData($(this).attr('href'), '#TablePageDiv', true);
+    ReplaceData($(this).attr('href'), '#TablaEmpty', true);
 });
 
 function readURL(input, Name, inputId) {
     if (input.files && input.files[0]) {
         var reader = new FileReader();
 
-        reader.onload = function (e) {
+        reader.onload = function(e) {
             $(Name).html($(inputId).val());
         };
         reader.readAsDataURL(input.files[0]);
     }
 }
-function ValidarForm(form){
+
+function ValidarForm(form) {
 
     let newform = $(form)[0];
 
@@ -34,6 +35,7 @@ function ValidarForm(form){
     }
     return false;
 }
+
 function AlertConfirmacion(TextAlert) {
     return new Promise((resolve, reject) => {
         let Titulo = $(TextAlert).text();
@@ -71,9 +73,9 @@ function getDataRequest(IdForm, ...Datos) {
 
 function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', type = 'GET',
     accion = 2, IdForm = '', ShowResult = false, closeModal = false, ...params) {
-        if(IdForm.includes('##')){
-            IdForm = IdForm.replace('##', '#');
-        }else if(ValidarForm(IdForm)){ return; }
+    if (IdForm.includes('##')) {
+        IdForm = IdForm.replace('##', '#');
+    } else if (ValidarForm(IdForm)) { return; }
     let DataSend = getDataRequest(IdForm, ...params);
     if (HideLoad) LoadingAlert();
 
@@ -87,7 +89,7 @@ function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', typ
         data: (type == 'POST' ? DataSend : null),
         timeout: 800000,
         async: true,
-        success: function (response) {
+        success: function(response) {
             if (ModalName != '') $(ModalName).modal('show');
             // console.log('Metodo replace');
             SetDataResult(ItemReplace, accion, response);
@@ -98,7 +100,7 @@ function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', typ
 
             if ($(ModalName).is(':visible') && closeModal) $(ModalName).modal('hide');
         },
-        error: function (error) {
+        error: function(error) {
             ErrorRequest(error);
         }
     }

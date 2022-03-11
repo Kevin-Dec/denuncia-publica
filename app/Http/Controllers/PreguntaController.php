@@ -19,9 +19,7 @@ class PreguntaController extends Controller
                             ->where('preg_padre', 1)
                             ->where('sf.form_id', $idForm)
                             ->get();
-
-        $departamento = Departamentos::all();
-        return view('preguntas.form-preguntas', compact('Preguntas','departamento'));
+        return view('preguntas.form-preguntas', compact('Preguntas'));
     }   
 
     private function InfoPreguntas($seccion = '', $select = [], $idpreg = 'pa.preg_id'){

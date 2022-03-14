@@ -96,7 +96,6 @@ function MakeRequestData(Url, ItemReplace, HideLoad = false, ModalName = '', typ
             Swal.close();
 
             $('.selectpicker').selectpicker('refresh');
-            if (ShowResult) ShowAlert('Exito', 'El proceso se ha realizado correctamente', 'success', false);
 
             if ($(ModalName).is(':visible') && closeModal) $(ModalName).modal('hide');
         },
@@ -153,7 +152,6 @@ function SetDataResult(ItemReplace, accion, response) {
 }
 
 function ErrorRequest(response) {
-
     // console.log(response);
     Swal.close();
     let r = jQuery.parseJSON(response.responseText);

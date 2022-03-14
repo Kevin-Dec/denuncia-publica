@@ -64,82 +64,83 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
 
 
 function initMap(id) {
-    map = new google.maps.Map(document.getElementById('map'), {
+   
+    var map = new google.maps.Map(document.getElementById('map'), {
         center: {
             lat: 13.708425,
             lng: -88.927586
         },
         zoom: 9,
-        mapTypeId: 'hybrid'
+      });
+    var kmlLayer = new google.maps.KmlLayer({
+        url: 'https://kmltecnologias101.000webhostapp.com/ElSalvador.kmz',
+        map: map
     });
-    console.log(lat + " " + lng);
-    map.addListener("click", (e) => {
-        $(`#campoPregunta${id}`).val(' ');
-        $(`#campoPregunta159`).val(' ');
-        $(`#campoPregunta192`).val(' ');
-        if (ping) {
-            ping.setMap(null);
-        }
+    kmlLayer.addListener('click', function(kmlEvent) {
+        var lat = kmlEvent.latLng.lat();
+        var lng = kmlEvent.latLng.lng();
+        var prueba = kmlEvent.featureData.snippet;
+        var prueba2 = prueba.split(": ");
+        console.log(prueba2);
+        coordenadas = `${lat},${lng}`; 
+        $(`#campoPregunta${id}`).val(coordenadas);
+        $(`#campoPregunta159`).val(prueba2[3]);
+        $(`#campoPregunta192`).val(prueba2[4]);
+      });
+    // map.addListener("click", (e) => {
+        
+    //    console.log(e.featureData.snippet);
+    //     console.log(kmlEvent.featureData.description);
+    //     $(`#campoPregunta${id}`).val(' ');
+    //     $(`#campoPregunta159`).val(' ');
+    //     $(`#campoPregunta192`).val(' ');
+    //     if (ping) {
+    //         ping.setMap(null);
+    //     }
+    //     let idinput = $('#map').attr('variable');
+    //     $(idinput).val(e.latLng);
 
-        let idinput = $('#map').attr('variable');
-        $(idinput).val(e.latLng);
+    //     ping = new google.maps.Marker({
+    //         position: e.latLng,
+    //         kmlLayer,
+    //         title: "Hello World!",
+    //     });
 
-        ping = new google.maps.Marker({
-            position: e.latLng,
-            map,
-            title: "Hello World!",
-        });
+    //     lat = ping.getPosition().lat();
+    //     lng = ping.getPosition().lng();
+    //     var latlng = {
+    //         lat: ping.getPosition().lat(),
+    //         lng: ping.getPosition().lng()
+    //     };
+    //     coordenadas = `${lat},${lng}`;
+    //     var geocoder = new google.maps.Geocoder;
+    //     geocoder.geocode({
+    //             'location': latlng
+    //         }, function(results, status) {
+    //             if (status === google.maps.GeocoderStatus.OK) {
+    //                 if (results[1]) {
 
-        lat = ping.getPosition().lat();
-        lng = ping.getPosition().lng();
-        var latlng = {
-            lat: ping.getPosition().lat(),
-            lng: ping.getPosition().lng()
-        };
-        coordenadas = `${lat},${lng}`;
-        var geocoder = new google.maps.Geocoder;
-        geocoder.geocode({
-                'location': latlng
-            }, function(results, status) {
-                if (status === google.maps.GeocoderStatus.OK) {
-                    if (results[1]) {
-
-                        $.ajax({
-                            url: 'validarmun/' + results[1].address_components[1].long_name,
-                            type: 'get',
-                            success: function(data) {
-                                console.log();
-                                $(`#campoPregunta${id}`).val(coordenadas);
-                                $(`#campoPregunta159`).val(data.departamento);
-                                $(`#campoPregunta192`).val(data.municipio);
-                            },
-                            error: function() {
-                                alert("Ingrese un punto valido");
-                            }
-                        });
-                    }
-                }
-            }
+    //                     $.ajax({
+    //                         url: 'validarmun/' + results[1].address_components[1].long_name,
+    //                         type: 'get',
+    //                         success: function(data) {
+    //                             console.log();
+    //                             $(`#campoPregunta${id}`).val(coordenadas);
+    //                             $(`#campoPregunta159`).val(data.departamento);
+    //                             $(`#campoPregunta192`).val(data.municipio);
+    //                         },
+    //                         error: function() {
+    //                             alert("Ingrese un punto valido");
+    //                         }
+    //                     });
+    //                 }
+    //             }
+    //         }
 
 
-        )
-    });
+    //     )
+    // });
 
-
-
-    var radioBase = new google.maps.Circle({
-        // strokeColor: '#FF0000',
-        // strokeOpacity: 0.8,
-        strokeWeight: 0,
-        fillColor: 'gray',
-        fillOpacity: 0.35,
-        center: {
-            lat: 13.98823513722932,
-            lng: -89.64003246277571
-        },
-        radius: 500
-    });
-    radioBase.setMap(map);
 }
 
 function MostrarMapa(id) {

@@ -64,14 +64,14 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
 
 
 function initMap(id) {
-   
+
     var map = new google.maps.Map(document.getElementById('map'), {
         center: {
             lat: 13.708425,
             lng: -88.927586
         },
         zoom: 9,
-      });
+    });
     var kmlLayer = new google.maps.KmlLayer({
         url: 'https://kmltecnologias101.000webhostapp.com/ElSalvador.kmz',
         map: map
@@ -79,16 +79,17 @@ function initMap(id) {
     kmlLayer.addListener('click', function(kmlEvent) {
         var lat = kmlEvent.latLng.lat();
         var lng = kmlEvent.latLng.lng();
-        var prueba = kmlEvent.featureData.snippet;
-        var prueba2 = prueba.split(": ");
-        console.log(prueba2);
-        coordenadas = `${lat},${lng}`; 
+        var info = kmlEvent.featureData.snippet;
+        var infodetalle = info.split(":");
+        var muni = infodetalle[4];
+        var depa = infodetalle[3].split("NAME_2");
+        coordenadas = `${lat},${lng}`;
         $(`#campoPregunta${id}`).val(coordenadas);
-        $(`#campoPregunta159`).val(prueba2[3]);
-        $(`#campoPregunta192`).val(prueba2[4]);
-      });
+        $(`#campoPregunta159`).val(depa);
+        $(`#campoPregunta192`).val(muni);
+    });
     // map.addListener("click", (e) => {
-        
+
     //    console.log(e.featureData.snippet);
     //     console.log(kmlEvent.featureData.description);
     //     $(`#campoPregunta${id}`).val(' ');

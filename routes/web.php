@@ -12,7 +12,6 @@ Route::get('/registro', [UsuarioController::class, 'index'])->name('users.index'
 Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nuevo-usuario');
 
 
-
     Route::get('/', [HomeController::class, 'Home'])->name('home-home');
 
     Route::post('/guardar-estado-preguntas', [PermisoController::class, 'SavePreguntas'])->name('prem-save-preguntas');

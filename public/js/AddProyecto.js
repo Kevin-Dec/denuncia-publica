@@ -60,8 +60,6 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
     Url = url;
 }
 
-// initMap();
-
 
 function initMap(id) {
 
@@ -73,7 +71,7 @@ function initMap(id) {
         zoom: 9,
     });
     var kmlLayer = new google.maps.KmlLayer({
-        url: 'https://kmltecnologias101.000webhostapp.com/ElSalvador.kmz',
+        url: 'https://kmltecnologias101.000webhostapp.com/MapESA.kmz',
         map: map
     });
     kmlLayer.addListener('click', function(kmlEvent) {
@@ -82,65 +80,12 @@ function initMap(id) {
         var info = kmlEvent.featureData.snippet;
         var infodetalle = info.split(":");
         var muni = infodetalle[4];
-        var depa = infodetalle[3].split("NAME_2");
+        var depa = infodetalle[2];
         coordenadas = `${lat},${lng}`;
         $(`#campoPregunta${id}`).val(coordenadas);
         $(`#campoPregunta159`).val(depa);
         $(`#campoPregunta192`).val(muni);
-    });
-    // map.addListener("click", (e) => {
-
-    //    console.log(e.featureData.snippet);
-    //     console.log(kmlEvent.featureData.description);
-    //     $(`#campoPregunta${id}`).val(' ');
-    //     $(`#campoPregunta159`).val(' ');
-    //     $(`#campoPregunta192`).val(' ');
-    //     if (ping) {
-    //         ping.setMap(null);
-    //     }
-    //     let idinput = $('#map').attr('variable');
-    //     $(idinput).val(e.latLng);
-
-    //     ping = new google.maps.Marker({
-    //         position: e.latLng,
-    //         kmlLayer,
-    //         title: "Hello World!",
-    //     });
-
-    //     lat = ping.getPosition().lat();
-    //     lng = ping.getPosition().lng();
-    //     var latlng = {
-    //         lat: ping.getPosition().lat(),
-    //         lng: ping.getPosition().lng()
-    //     };
-    //     coordenadas = `${lat},${lng}`;
-    //     var geocoder = new google.maps.Geocoder;
-    //     geocoder.geocode({
-    //             'location': latlng
-    //         }, function(results, status) {
-    //             if (status === google.maps.GeocoderStatus.OK) {
-    //                 if (results[1]) {
-
-    //                     $.ajax({
-    //                         url: 'validarmun/' + results[1].address_components[1].long_name,
-    //                         type: 'get',
-    //                         success: function(data) {
-    //                             console.log();
-    //                             $(`#campoPregunta${id}`).val(coordenadas);
-    //                             $(`#campoPregunta159`).val(data.departamento);
-    //                             $(`#campoPregunta192`).val(data.municipio);
-    //                         },
-    //                         error: function() {
-    //                             alert("Ingrese un punto valido");
-    //                         }
-    //                     });
-    //                 }
-    //             }
-    //         }
-
-
-    //     )
-    // });
+    });   
 
 }
 

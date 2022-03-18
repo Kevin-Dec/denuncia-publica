@@ -71,7 +71,7 @@ function initMap(id) {
         zoom: 9,
     });
     var kmlLayer = new google.maps.KmlLayer({
-        url: 'https://kmltecnologias101.000webhostapp.com/MapESA.kmz',
+        url: 'https://adminmarn2022.tec101sw.net/public/kml/MapESA.kmz',
         map: map
     });
     kmlLayer.addListener('click', function(kmlEvent) {
@@ -85,7 +85,7 @@ function initMap(id) {
         $(`#campoPregunta${id}`).val(coordenadas);
         $(`#campoPregunta159`).val(depa);
         $(`#campoPregunta192`).val(muni);
-    });   
+    });
 
 }
 

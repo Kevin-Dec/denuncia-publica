@@ -35,5 +35,4 @@ Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nue
     Route::get('/validarmun/{Mun}',[PermisoController::class,'ValidarMunDep'])->name('validarMunicipio');
 
     Route::get('/form', [ProyectoController::class, 'FunctionName'])->name('form');
-    Route::get('/estadisticas', [HomeController::class, 'Estadisticas']);
 

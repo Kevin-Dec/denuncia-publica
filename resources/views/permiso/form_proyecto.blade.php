@@ -1,4 +1,4 @@
-<form class="card" id="FormPermiso" novalidate>
+<form class="card" id="FormPermiso" validate>
     <div class="card-body">
         @csrf
         <div class="col-12 mb-2">

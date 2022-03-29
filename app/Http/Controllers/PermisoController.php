@@ -80,9 +80,9 @@ class PermisoController extends Controller
             $Permiso->perm_fecha = date("Y-m-d H:i:s");
             $Permiso->esta_id = 1;
             $Permiso->perm_codigo = $perm_id;
+            $Permiso->fecha_update = date("Y-m-d H:i:s");
             $Permiso->save();
             $id_perm = $Permiso->perm_id;
-
             foreach ($request->campoPregunta as $id => $valor) {
                 try {
                     DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [$id, $request->seccion, $valor, $id_perm, 15]);

@@ -5,7 +5,7 @@
             @slot('header')
                 <th>Codigo de denuncia</th>
                 <th>Descripcion</th>
-                <th>Localidad</th>
+                {{-- <th>Localidad</th> --}}
                 <th>Estado de denuncia</th>
                 <th>Fecha de incidente</th>
             @endslot

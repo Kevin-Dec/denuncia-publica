@@ -2,7 +2,7 @@
     <tr>
         <td> {{ $item->perm_codigo }} </td>
         <td> {{ $item->detalle }} </td>
-        <td> {{ $item->localidad }} </td>
+        {{-- <td> {{ $item->localidad }} </td> --}}
         <td> {{ $item->estado }} </td>
         <td> {{ $item->fecha }} </td>
     </tr>

@@ -29,8 +29,9 @@ class PermisoController extends Controller
             ->where('ped.preg_id', '=', 158)
             ->where('permisos.perm_codigo', 'like', "%$Palabra%")
             ->where('permisos.esta_id','>',1)
-            ->where('permisos.esta_id','!=',19)
-            ->paginate(5);
+            ->where('permisos.esta_id','!=',11)
+            ->orderBy('perm_codigo','desc')
+            ->paginate(10);
         return $Permisos->withPath(route('buscar-denuncia'));
     }
 
@@ -72,7 +73,7 @@ class PermisoController extends Controller
     public function GuardarPermiso(Request $request)
     {
         $id_perm = rand(1, 999999);
-        $perm_id = "DEN-" . $id_perm;
+        $perm_id = "DA-" . $id_perm;
 
         try {
             $Permiso = new Permiso();

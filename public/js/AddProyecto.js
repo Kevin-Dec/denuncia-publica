@@ -63,28 +63,48 @@ function setUrls(urlanalisis, urlpreguntas, urls, url) {
 
 function initMap(id) {
 
-    var map = new google.maps.Map(document.getElementById('map'), {
-        center: {
-            lat: 13.708425,
-            lng: -88.927586
-        },
-        zoom: 9,
+    const apiKey = "AAPK93cad47d0d37438d867eaeff48dcc4aehXewU-cUAD4p1DacCZ0mwbPY9o7kuKgr2qySd5oW0JJIkKsCOe51Pxu483dUt8VE";
+    const map = L.map("map").setView([13.741173313616805, -89.21090358462855], 14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+    var tails = L.esri
+        .featureLayer({
+            url: "http://mapas.marn.gob.sv/arcgis/rest/services/VIGEA/VIGEAMapa/MapServer/30"
+        })
+        .addTo(map);
+    tails.bindPopup(function(layer) {
+        return L.Util.template("<b>{MUNIC}</b><br>{NOM_DPTO}</br>", layer.feature.properties);
+
     });
-    var kmlLayer = new google.maps.KmlLayer({
-        url: 'https://adminmarn2022.tec101sw.net/public/kml/MapESA.kmz',
-        map: map
+    const layerGroup = L.layerGroup().addTo(map);
+    tails.on("click", function(e) {
+        results.clearLayers();
+        var prueba = document.getElementById("campoPregunta192");
+        prueba.value = e.layer.feature.properties.MUNIC;
+        var prueba2 = document.getElementById("campoPregunta159");
+        prueba2.value = e.layer.feature.properties.NOM_DPTO;
+        var prueba3 = document.getElementById("campoPregunta191");
+        prueba3.value = e.latlng.lng + "," + e.latlng.lat;
+
     });
-    kmlLayer.addListener('click', function(kmlEvent) {
-        var lat = kmlEvent.latLng.lat();
-        var lng = kmlEvent.latLng.lng();
-        var info = kmlEvent.featureData.snippet;
-        var infodetalle = info.split(":");
-        var muni = infodetalle[4];
-        var depa = infodetalle[2];
-        coordenadas = `${lat},${lng}`;
-        $(`#campoPregunta${id}`).val(coordenadas);
-        $(`#campoPregunta159`).val(depa);
-        $(`#campoPregunta192`).val(muni);
+    const searchControl = L.esri.Geocoding.geosearch({
+        position: "topright",
+        placeholder: "Ingrese dirección o coordenadas",
+        useMapBounds: false,
+        zoomToResult: false,
+        providers: [
+            L.esri.Geocoding.arcgisOnlineProvider({
+                apikey: apiKey,
+            })
+        ]
+    }).addTo(map);
+
+    const results = L.layerGroup().addTo(map);
+
+    searchControl.on("results", function(data) {
+        results.clearLayers();
+        map.setView(data.results[0].latlng, 14);
+        results.addLayer(L.marker(data.results[0].latlng));
+        console.log(data);
     });
 
 }

@@ -82,6 +82,7 @@ class PermisoController extends Controller
             $Permiso->esta_id = 1;
             $Permiso->perm_codigo = $perm_id;
             $Permiso->fecha_update = date("Y-m-d H:i:s");
+            $Permiso->id_proyecto = 0;
             $Permiso->save();
             $id_perm = $Permiso->perm_id;
             foreach ($request->campoPregunta as $id => $valor) {

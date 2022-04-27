@@ -72,6 +72,7 @@ class PermisoController extends Controller
 
     public function GuardarPermiso(Request $request)
     {
+        
         $id_perm = rand(1, 999999);
         $perm_id = "DA-" . $id_perm;
 

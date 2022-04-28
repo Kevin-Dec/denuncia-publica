@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Formulario;
 use App\Models\Departamentos;
+use App\Models\Formulario;
 use App\Models\Municipios;
 use App\Models\Permiso;
 use App\Models\Sucursal;
@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PermisoController extends Controller
@@ -31,9 +32,9 @@ class PermisoController extends Controller
             ->where('pd.preg_id', '=', 159)
             ->where('ped.preg_id', '=', 158)
             ->where('permisos.perm_codigo', 'like', "%$Palabra%")
-            ->where('permisos.esta_id','>',1)
-            ->where('permisos.esta_id','!=',11)
-            ->orderBy('perm_codigo','desc')
+            ->where('permisos.esta_id', '>', 1)
+            ->where('permisos.esta_id', '!=', 11)
+            ->orderBy('perm_codigo', 'desc')
             ->paginate(10);
         return $Permisos->withPath(route('buscar-denuncia'));
     }
@@ -59,10 +60,10 @@ class PermisoController extends Controller
         $muni = Municipios::all()->where('muni_nombre', '=', $mun)->first();
         $depa = Departamentos::all()->where('DEPA_ID', '=', $muni->depa_id)->first();
         if ($muni) {
-             return response()->json(
-                 ['municipio'=>$muni->muni_nombre,
-                 'departamento'=>$depa->DEPA_NOMBRE]
-             );   
+            return response()->json(
+                ['municipio' => $muni->muni_nombre,
+                    'departamento' => $depa->DEPA_NOMBRE]
+            );
         }
 
     }
@@ -75,7 +76,7 @@ class PermisoController extends Controller
 
     public function GuardarPermiso(Request $request)
     {
-        
+
         $id_perm = rand(1, 999999);
         $perm_id = "DA-" . $id_perm;
 
@@ -104,43 +105,33 @@ class PermisoController extends Controller
             $files = $request->file('campoPreguntaAdjunto')[163];
 
             foreach ($files as $file) {
-                $name = $file->getClientOriginalNAme();
-                $file->storeAs('uploads', $name, 'denuncias');
-                DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [163, $request->seccion, $name, $id_perm, 15]);
+
+                // $name = $file->getClientOriginalNAme();
+                $path = Storage::disk('s3')->put('denuncias/' . $Permiso->perm_id, $file,'public');
+                // dd($path);
+                DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [163, $request->seccion, $path, $id_perm, 15]);
             }
+            
         } catch (\Throwable $th) {
             Log::error($th);
         }
         $id = DB::table('permisos')
-        ->select('perm_id')
-        ->where('perm_codigo', '=', $perm_id)->first();
-    $datos[] = [
-        'id' => 1,
-        'remitente' => 0,
-        'codigo' => $perm_id,
-        'id' => $id->perm_id,
-    ];
-    foreach ($datos as $dato) {
-        Log::alert($dato);
-    }
-    $mensaje = "Se ha creado una nueva denuncia con codigo temporal: " . $dato['codigo'];
-    $tecnicos = Usuario::whereHas("roles", function ($q) {$q->where("name", "Técnico centro de denuncias");})->get();
-    $jefes = Usuario::whereHas("roles", function ($q) {$q->where("name", "Director, Jefe de Área, Gerente");})->get();
+            ->select('perm_id')
+            ->where('perm_codigo', '=', $perm_id)->first();
+        $datos[] = [
+            'id' => 1,
+            'remitente' => 0,
+            'codigo' => $perm_id,
+            'id' => $id->perm_id,
+        ];
+        foreach ($datos as $dato) {
+            Log::alert($dato);
+        }
+        $mensaje = "Se ha creado una nueva denuncia con codigo temporal: " . $dato['codigo'];
+        $tecnicos = Usuario::whereHas("roles", function ($q) {$q->where("name", "Técnico centro de denuncias");})->get();
+        $jefes = Usuario::whereHas("roles", function ($q) {$q->where("name", "Director, Jefe de Área, Gerente");})->get();
 
-    foreach ($tecnicos as $key) {
-        DB::table('notificacion')
-            ->insert(['codigo' => Str::random(20),
-                'esta_id' => 1,
-                'accion' => 'ingreso',
-                'perm_codigo' => $dato['codigo'],
-                'fecha' => Carbon::now()->toDateString(),
-                'remitente' => 0,
-                'receptor' => $key->usua_id,
-                'mensaje' => $mensaje,
-                'bandera' => 0,
-                'perm_id' => $dato['id'],
-            ]);
-        foreach ($jefes as $key2) {
+        foreach ($tecnicos as $key) {
             DB::table('notificacion')
                 ->insert(['codigo' => Str::random(20),
                     'esta_id' => 1,
@@ -148,13 +139,26 @@ class PermisoController extends Controller
                     'perm_codigo' => $dato['codigo'],
                     'fecha' => Carbon::now()->toDateString(),
                     'remitente' => 0,
-                    'receptor' => $key2->usua_id,
+                    'receptor' => $key->usua_id,
                     'mensaje' => $mensaje,
                     'bandera' => 0,
                     'perm_id' => $dato['id'],
                 ]);
+            foreach ($jefes as $key2) {
+                DB::table('notificacion')
+                    ->insert(['codigo' => Str::random(20),
+                        'esta_id' => 1,
+                        'accion' => 'ingreso',
+                        'perm_codigo' => $dato['codigo'],
+                        'fecha' => Carbon::now()->toDateString(),
+                        'remitente' => 0,
+                        'receptor' => $key2->usua_id,
+                        'mensaje' => $mensaje,
+                        'bandera' => 0,
+                        'perm_id' => $dato['id'],
+                    ]);
+            }
         }
-    }
         return $this->index();
     }
 }

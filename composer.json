@@ -12,6 +12,7 @@
         "laravel/fortify": "^1.9",
         "laravel/framework": "^8.40",
         "laravel/tinker": "^2.5",
+        "league/flysystem-aws-s3-v3": "1.0.29",
         "spatie/laravel-permission": "^5.5"
     },
     "require-dev": {

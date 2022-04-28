@@ -1,7 +1,6 @@
-<form class="card" id="FormPermiso" validate>
+<form class="card" id="FormPermiso" novalidate>
     <div class="card-body">
         @csrf
-        <div class="col-12 mb-2">
 
         <style>
             .scrolling-wrapper {
@@ -16,7 +15,7 @@
         <div class="col-12 p-0 m-0" id="divDVigea"></div>
 
         <button class="btn btn-success" type="button" 
-        onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '#', 'POST',
+        onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '', 'POST',
         2, '#FormPermiso', true)">
             <i class="fas fa-save"></i> &nbsp; Guardar
         </button>

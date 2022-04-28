@@ -27,10 +27,28 @@ function ValidarForm(form) {
 
     let newform = $(form)[0];
 
-    if (form && !newform.checkValidity()) {
+    let full = true;
+    try {
+
+        full = newform.checkValidity();
+
+    } catch (ex) {
+
+    }
+
+    full = true;
+
+    $(form).find('.form-control:invalid').each(function() {
+        full = false;
+    });
+
+
+    if (form && !full) {
+
 
         newform.classList.add('was-validated');
-        app.notificacion('error', 'Uno o mas campos se han ingresado incorrectamente');
+        ShowAlert('Error', 'Uno o mas campos se han ingresado incorrectamente', 'error');
+
         return true;
     }
     return false;

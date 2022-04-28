@@ -16,7 +16,7 @@
 
         <button class="btn btn-success" type="button" 
         onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '', 'POST',
-        2, '#FormPermiso', true)">
+        1, '#FormPermiso', true)">
             <i class="fas fa-save"></i> &nbsp; Guardar
         </button>
     </div>

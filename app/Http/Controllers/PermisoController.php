@@ -7,11 +7,14 @@ use App\Models\Departamentos;
 use App\Models\Municipios;
 use App\Models\Permiso;
 use App\Models\Sucursal;
+use App\Models\Usuario;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 
 class PermisoController extends Controller
 {
@@ -108,7 +111,50 @@ class PermisoController extends Controller
         } catch (\Throwable $th) {
             Log::error($th);
         }
+        $id = DB::table('permisos')
+        ->select('perm_id')
+        ->where('perm_codigo', '=', $perm_id)->first();
+    $datos[] = [
+        'id' => 1,
+        'remitente' => 0,
+        'codigo' => $perm_id,
+        'id' => $id->perm_id,
+    ];
+    foreach ($datos as $dato) {
+        Log::alert($dato);
+    }
+    $mensaje = "Se ha creado una nueva denuncia con codigo temporal: " . $dato['codigo'];
+    $tecnicos = Usuario::whereHas("roles", function ($q) {$q->where("name", "Técnico centro de denuncias");})->get();
+    $jefes = Usuario::whereHas("roles", function ($q) {$q->where("name", "Director, Jefe de Área, Gerente");})->get();
 
+    foreach ($tecnicos as $key) {
+        DB::table('notificacion')
+            ->insert(['codigo' => Str::random(20),
+                'esta_id' => 1,
+                'accion' => 'ingreso',
+                'perm_codigo' => $dato['codigo'],
+                'fecha' => Carbon::now()->toDateString(),
+                'remitente' => 0,
+                'receptor' => $key->usua_id,
+                'mensaje' => $mensaje,
+                'bandera' => 0,
+                'perm_id' => $dato['id'],
+            ]);
+        foreach ($jefes as $key2) {
+            DB::table('notificacion')
+                ->insert(['codigo' => Str::random(20),
+                    'esta_id' => 1,
+                    'accion' => 'ingreso',
+                    'perm_codigo' => $dato['codigo'],
+                    'fecha' => Carbon::now()->toDateString(),
+                    'remitente' => 0,
+                    'receptor' => $key2->usua_id,
+                    'mensaje' => $mensaje,
+                    'bandera' => 0,
+                    'perm_id' => $dato['id'],
+                ]);
+        }
+    }
         return $this->index();
     }
 }

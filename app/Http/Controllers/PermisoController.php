@@ -103,6 +103,11 @@ class PermisoController extends Controller
             ]);
 
             $files = $request->file('campoPreguntaAdjunto')[163];
+            // foreach ($files as $file) {
+            //     $name = $file->getClientOriginalNAme();
+            //     $file->storeAs('uploads/'.$Permiso->perm_id, $name, 'denuncias');
+            //     // DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [163, $request->seccion, $name, $id_perm, 15]);
+            // }
 
             foreach ($files as $file) {
 

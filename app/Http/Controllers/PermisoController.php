@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use PhpParser\Node\Stmt\TryCatch;
 
 class PermisoController extends Controller
 {
@@ -108,13 +109,15 @@ class PermisoController extends Controller
             //     $file->storeAs('uploads/'.$Permiso->perm_id, $name, 'denuncias');
             //     // DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [163, $request->seccion, $name, $id_perm, 15]);
             // }
-
             foreach ($files as $file) {
-
-                // $name = $file->getClientOriginalNAme();
-                $path = Storage::disk('s3')->put('denuncias/' . $Permiso->perm_id, $file,'public');
-                // dd($path);
+                try {
+                    $path = Storage::disk('s3')->put('denuncias/' . $Permiso->perm_id, $file);
+                    Log::alert($path);
                 DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [163, $request->seccion, $path, $id_perm, 15]);
+
+                } catch (\Throwable $th) {
+                    Log::alert("fuera del for each".$th);
+                }
             }
             
         } catch (\Throwable $th) {

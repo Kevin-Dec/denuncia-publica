@@ -26,10 +26,6 @@
 <script src="{{ asset('js/AddProyecto.js') }}"></script>
 
 
-<script async
-src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB_KBybVlLgRyMt_P6Ky5_IMtnptXpvCUU&signed_in=true&libraries=drawing">
-</script>
-
 <script>
     MakeRequestData('{{ route('preguntas-form', [15]) }}', '#divPreguntas');
 

@@ -98,7 +98,7 @@
                 @php $ErrorMessage = 'Complete este campo'; @endphp
                 <input type='text' class='form-control {{ $Dependiente }}{{ $Pregunta->vali_clase }}'
                     id='campoPregunta{{ $Pregunta->preg_id }}' required name='campoPregunta[{{ $Pregunta->preg_id }}]'
-                    min='0' max='10000000' value="{{ $Pregunta->perd_respuesta }}">
+                    min='0' max='10000000' value="">
                     @php
                     echo' <script>
                          validacion();
@@ -109,32 +109,32 @@
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
                 <input type='number' class='form-control {{ $Dependiente }} {{ $Pregunta->vali_clase }}' required
                     id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]' min='0'
-                    max='10000000' step='1' value="{{ $Pregunta->perd_respuesta }}">
+                    max='10000000' step='1' value="">
             @break
             @case(5)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
                 <input type='number' class='form-control {{ $Dependiente }} {{ $Pregunta->vali_clase }}' required
                     id='campoPregunta{{ $Pregunta->preg_id }}' name='campoPregunta[{{ $Pregunta->preg_id }}]' min='0'
-                    max='10000000' step=".01" value="{{ $Pregunta->perd_respuesta }}">
+                    max='10000000' step=".01" value="">
             @break
             @case(6)
                 @php $ErrorMessage = 'Seleccione una fecha valida'; @endphp
                 <input type="date" class='form-control {{ $Dependiente }}' required
                     id='campoPregunta{{ $Pregunta->preg_id }}' onkeydown="return false" max="{{ date('Y-m-d') }}"
-                    name='campoPregunta[{{ $Pregunta->preg_id }}]' value="{{ $Pregunta->perd_respuesta }}">
+                    name='campoPregunta[{{ $Pregunta->preg_id }}]' value="">
             @break
             @case(7)
                 @php $ErrorMessage = 'Adjunte un archivo'; @endphp
                 <div class="custom-file p-0 mb-3">
                     <input type="file" class="form-control" id='campoPreguntaAdjunto{{ $Pregunta->preg_id }}'
                         multiple="multiple" name='campoPreguntaAdjunto[{{ $Pregunta->preg_id }}][]' accept="image/*"
-                        value="{{ $Pregunta->perd_respuesta }}">
+                        value="">
                 </div>
             @break
             @case(8)
                 @php $ErrorMessage = 'Ingrese un valor'; @endphp
                 <textarea class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'   
-                    name='campoPregunta[{{ $Pregunta->preg_id }}]'>{{ $Pregunta->perd_respuesta }}</textarea>
+                    name='campoPregunta[{{ $Pregunta->preg_id }}]'></textarea>
             @break
             @case(9)
                 @php $ErrorMessage = 'Adjunte un archivo'; @endphp
@@ -142,7 +142,7 @@
                     <input type="file" class="form-control" id='campoPreguntaAdjunto{{ $Pregunta->preg_id }}' required
                         name='campoPreguntaAdjunto[{{ $Pregunta->preg_id }}]'
                         onchange="readURL(this, '#LabelP{{ $Pregunta->preg_id }}', '#campoPreguntaAdjunto{{ $Pregunta->preg_id }}')"
-                        accept="application/pdf" value="{{ $Pregunta->perd_respuesta }}">
+                        accept="application/pdf" value="">
                 </div>
             @break
             @case(10)
@@ -177,7 +177,7 @@
                     pattern="^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$"
                     id='campoPregunta{{ $Pregunta->preg_id }}' required placeholder='correo@dominio.com'
                     name='campoPregunta[{{ $Pregunta->preg_id }}]'"
-                    min='0' max='10000000' value=" {{ $Pregunta->perd_respuesta }} ">
+                    min='0' max='10000000' value="  ">
                 
              @break
              @case(13)

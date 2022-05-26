@@ -28,7 +28,7 @@
                         $Fill = false;
                     @endphp
                 @else
-                    <div id="map" class="my-4 d-none" idMapa="" variable="#coordenadas"></div>
+                   
                     <div class="col-12 m-0 p-0 d-flex justify-content-end align-items-center mt-4 field idSiguiente">
                         <a type="button"
                             class="next btn bg-primary p-2 rounded-2 text-center justify-content-end btnNext"
@@ -37,6 +37,7 @@
                         </a>
                     </div>
                 @endif
+                <div id="map" class="my-4 d-none" idMapa="" variable="#coordenadas"></div>
                 </div>
             @endif
 

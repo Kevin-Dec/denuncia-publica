@@ -68,7 +68,7 @@ function initMap(id) {
     L.esri.basemapLayer('ImageryFirefly').addTo(map);
     var tails = L.esri
         .featureLayer({
-            url: "http://mapas.marn.gob.sv/arcgis/rest/services/VIGEA/VIGEAMapa/MapServer/30"
+            url: "https://mapas.marn.gob.sv/arcgis/rest/services/VIGEA/VIGEAMapa/MapServer/30"
         })
         .addTo(map);
     tails.bindPopup(function(layer) {

@@ -65,7 +65,7 @@ function initMap(id) {
 
     const apiKey = "AAPK93cad47d0d37438d867eaeff48dcc4aehXewU-cUAD4p1DacCZ0mwbPY9o7kuKgr2qySd5oW0JJIkKsCOe51Pxu483dUt8VE";
     const map = L.map("map").setView([13.741173313616805, -89.21090358462855], 14);
-    L.esri.basemapLayer('ImageryFirefly').addTo(map);
+    L.esri.basemapLayer('ImageryClarity').addTo(map);
     var tails = L.esri
         .featureLayer({
             url: "https://geoportal.snet.gob.sv/server/rest/services/sig_ccanales/CapasVIGEA2022/MapServer/30"

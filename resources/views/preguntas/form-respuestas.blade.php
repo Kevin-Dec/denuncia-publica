@@ -31,7 +31,7 @@
                    
                     <div class="col-12 m-0 p-0 d-flex justify-content-end align-items-center mt-4 field idSiguiente">
                         <a type="button"
-                            class="next btn bg-primary p-2 rounded-2 text-center justify-content-end btnNext"
+                            class="next btn colorSea p-2 rounded-2 text-center justify-content-end btnNext"
                             style="color: white" tabItem="{{ $Tab - 1 }}" id="tabboton">
                             Siguiente&nbsp;&nbsp; <i class="fas fa-arrow-right"></i>
                         </a>
@@ -161,7 +161,7 @@
                     <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'
                         name='campoPregunta[{{ $Pregunta->preg_id }}]' required readonly>
                     <div class="input-group-text p-0">
-                        <button type="button" class="btn btn-sm btn-primary w-100 h-100"
+                        <button type="button" class="btn btn-sm colorSea w-100 h-100"
                             onclick="MostrarMapa({{ $Pregunta->preg_id }})">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-geo-alt-fill" viewBox="0 0 16 16">

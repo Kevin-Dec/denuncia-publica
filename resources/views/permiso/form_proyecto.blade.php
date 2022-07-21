@@ -14,7 +14,7 @@
 
         <div class="col-12 p-0 m-0" id="divDVigea"></div>
 
-        <button class="btn btn-success" type="button" 
+        <button class="btn colorSea" type="button" 
         onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '', 'POST',
         1, '#FormPermiso', true)">
             <i class="fas fa-save"></i> &nbsp; Guardar

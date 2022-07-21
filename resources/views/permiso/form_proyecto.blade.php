@@ -43,11 +43,13 @@
         let next = (parseInt(tab) + 1);
         let item = '.tabSection-' + next;
 
-        $('.tabPage-' + tab).removeClass('active show');
-        $('.tabPage-' + next).addClass('active show');
+        // $('.tabPage-' + tab).removeClass('active show');
+        // $('.tabPage-' + next).addClass('active show');
         $(item).removeClass('disabled');
         $('.tabSection-' + tab).removeClass('active');
+        $('.tabSection-' + tab).removeClass('colorSea text-white');
         $(item).addClass('active');
+        $(item).addClass('colorSea text-white');
         $('.formSecundario').removeAttr("required");
 
         SetDataResult(this, 3, '');

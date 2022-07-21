@@ -145,9 +145,10 @@ function SendInfoForm(Url, IdForm) {
 }
 
 
-function Quitar(item) {
-    $(item).removeClass('bg-danger');
-}
+// function Quitar(item) {
+//     console.log("Hola");
+//     $(item).removeClass('bg-danger');
+// }
 
 function QuitarRequired() {
     $('.enviado input').removeAttr("required");

@@ -4,11 +4,11 @@
 
             <script>
                 $('#cardTab').append(
-                    '<a onclick="Quitar(this)" class="nav-item nav-link {{ $FormActual == 0 ? 'active' : 'disabled' }} tabSection-{{ $Tab }}" id="tab-{{ $Pregunta->secc_id }}" href="#pagetabe-{{ $Pregunta->secc_id }}"' +
+                    '<a class="nav-item nav-link {{ $FormActual == 0 ? 'active colorSea text-white' : 'disabled ' }} tabSection-{{ $Tab }}" id="tab-{{ $Pregunta->secc_id }}" href="#pagetabe-{{ $Pregunta->secc_id }}"' +
                     'data-bs-toggle="tab" role="tab" aria-selected="true">' +
-                    '<div class="wizard-step-icon" id="cardid">{{ $Tab }}</div>' +
+                    '<div class="wizard-step-icon " id="cardid">{{ $Tab }}</div>' +
                     '<div class="wizard-step-text">' +
-                    '<div class="wizard-step-text-name colortexto">{{ $Pregunta->secc_nombre }}</div>' +
+                    '<div class="wizard-step-text-name colortexto ">{{ $Pregunta->secc_nombre }}</div>' +
                     '</div>' +
                     '</a>'
                 );

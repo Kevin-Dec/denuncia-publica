@@ -67,10 +67,10 @@
     <div class="col-sm-12 col-xl-6 col-md-6 m-0 row mt-3 form-outer">
         <div class="col-12 m-0 p-0 d-flex justify-content-between align-items-center" id="hija">
             <span class="text-black black small mt-1 jutify-content-end">{{ $Pregunta->preg_nombre }}</span>
-            <div type="button" class="btn bg-info p-2 rounded-0 text-center justify-content-end"
-                data-bs-toggle="tooltip" data-bs-placement="top" title="{{ $Pregunta->PREG_AYUDA }}">
+            {{-- <div type="button" class="btn bg-info p-2 rounded-0 text-center justify-content-end" --}}
+                {{-- data-bs-toggle="tooltip" data-bs-placement="top" title="{{ $Pregunta->PREG_AYUDA }}">
                 <i class="fas fa-question black"></i>
-            </div>
+            </div> --}}
         </div>
 
         @switch($Pregunta->tipe_id)
@@ -161,7 +161,7 @@
                     <input type="text" class="form-control" id='campoPregunta{{ $Pregunta->preg_id }}'
                         name='campoPregunta[{{ $Pregunta->preg_id }}]' required readonly>
                     <div class="input-group-text p-0">
-                        <button type="button" class="btn btn-sm colorSea w-100 h-100"
+                        <button type="button" class="btn btn-sm colorSea text-white w-100 h-100"
                             onclick="MostrarMapa({{ $Pregunta->preg_id }})">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-geo-alt-fill" viewBox="0 0 16 16">

@@ -2,7 +2,7 @@
     <div class="card-header">Lista de Permisos</div>
     <div class="card-body">
         <div class="dataTable-top">
-            <button class="btn btn-green" type="button" onclick="LoadPage('{{route('permisos.form')}}')">Nuevo&nbsp;&nbsp;<i class="fas fa-plus"></i></button>
+            <button class="btn colorSea" type="button" onclick="LoadPage('{{route('permisos.form')}}')">Nuevo&nbsp;&nbsp;<i class="fas fa-plus"></i></button>
             <div class="dataTable-search">
                 <input type="text" class="dataTable-input" placeholder="Buscar...">
             </div>

@@ -4,7 +4,7 @@
             <div class="card-body">
                 <div class="d-flex align-items-center">
                     <div class="flex-grow-1">
-                        <div class="small fw-bold text-primary mb-1">Denuncias aceptadas</div>
+                        <div class="small fw-bold colorSeaText mb-1">Denuncias aceptadas</div>
                         <div class="h5">
                             {{ $denuncias[0]->total }}
                         </div>
@@ -19,7 +19,7 @@
             <div class="card-body">
                 <div class="d-flex align-items-center">
                     <div class="flex-grow-1">
-                        <div class="small fw-bold text-secondary mb-1">Denuncias finalizadas</div>
+                        <div class="small fw-bold colorSeaText mb-1">Denuncias finalizadas</div>
                         <div class="h5">{{ $denuncias[1]->total }}</div>
                     </div>
                     <div class="ms-2"><i class="fas fa-chart-bar fa-2x text-gray-200"></i></div>

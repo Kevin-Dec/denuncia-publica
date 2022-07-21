@@ -38,7 +38,7 @@
 
     <div class="card-footer">
         <div class="text-end">
-            <button class="btn bg-green text-white" type="button"
+            <button class="btn colorSea text-white" type="button"
             onclick="MakeRequestData('{{route('nuevo-usuario')}}', '', true, '', 'POST', 4, '#FormUser', true)">
                 <i class="fas fa-save text-white"></i> &nbsp; Guardar
             </button>

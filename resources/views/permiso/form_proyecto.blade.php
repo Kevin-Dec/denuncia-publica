@@ -14,11 +14,13 @@
 
         <div class="col-12 p-0 m-0" id="divDVigea"></div>
 
-        <button class="btn colorSea text-white" type="button" 
-        onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '', 'POST',
-        1, '#FormPermiso', true)">
-            <i class="fas fa-save"></i> &nbsp; Guardar
-        </button>
+        <div class="col-12 m-0 p-0 d-flex justify-content-end align-items-center mt-4 field ">
+            <a type="button"
+                class="btn colorSea text-white p-2 rounded-2 text-center justify-content-end" onclick="MakeRequestData('{{ route('guardar-permiso') }}', '#bodyContent', true, '', 'POST',
+                1, '#FormPermiso', true)">
+                <i class="fas fa-save"></i> &nbsp; Guardar
+            </a>
+        </div>
     </div>
 </form>
 

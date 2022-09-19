@@ -1,63 +1,13 @@
+<script type="text/javascript" src="{{ asset('js/jquery.mask.js') }}"></script>
+
 @foreach ($Preguntas as $Pregunta)
-    @if (!isset($hijas))
-        @if ($FormActual != $Pregunta->secc_id)
-
-            <script>
-                $('#cardTab').append(
-                    '<a class="nav-item nav-link {{ $FormActual == 0 ? 'active colorSea text-white' : 'disabled ' }} tabSection-{{ $Tab }}" id="tab-{{ $Pregunta->secc_id }}" href="#pagetabe-{{ $Pregunta->secc_id }}"' +
-                    'data-bs-toggle="tab" role="tab" aria-selected="true">' +
-                    '<div class="wizard-step-icon " id="cardid">{{ $Tab }}</div>' +
-                    '<div class="wizard-step-text">' +
-                    '<div class="wizard-step-text-name colortexto ">{{ $Pregunta->secc_nombre }}</div>' +
-                    '</div>' +
-                    '</a>'
-                );
-            </script>
-
-            @if ($FormActual != 0)
-                @csrf
-                <input type="hidden" name="seccion" value="{{ $FormActual }}" class="d-none iseccion">
-                </div>
-
-                @if ($Fill)
-                    <script>
-                        $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
-                        $('#FormTab-' + '{{ $Tab - 1 }}').addClass('enviado');
-                    </script>
-                    @php
-                        $Fill = false;
-                    @endphp
-                @else
-                   
-                    <div class="col-12 m-0 p-0 d-flex justify-content-end align-items-center mt-4 field idSiguiente">
-                        <a type="button"
-                            class="next btn colorSea p-2 rounded-2 text-center justify-content-end btnNext"
-                            style="color: white" tabItem="{{ $Tab - 1 }}" id="tabboton">
-                            Siguiente&nbsp;&nbsp; <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                @endif
-                <div id="map" class="my-4 d-none" idMapa="" variable="#coordenadas"></div>
-                </div>
-            @endif
-
-
-
-            <div class="card-body form-outer tab-pane fade tabPage-{{ $Tab }} {{ $FormActual == 0 ? ' show active' : '' }}"
-                id="pagetabe-{{ $Pregunta->secc_id }}" role="tabpanel">
-                <div id="FormTab-{{ $Tab }}" class="formSecundario row" novalidate
-                    seccion="{{ $Pregunta->secc_id }}">
-                    @php
-                        $Tab++;
-                    @endphp
-        @endif
-    @endif
-
     @php
-        $DivDepende = '';
+        
         $Dependiente = '';
         $ErrorMessage = '';
-        
+        $Dependiente = '';
+        $ErrorMessage = '';
+        $DivDepende = '';
         if ($Pregunta->DEPENDE > 0) {
             $DivDepende = '<div class="col-12 ml-10" id="contenedor' . $Pregunta->preg_id . '"></div>';
             $Dependiente = 'dependiente';
@@ -67,8 +17,8 @@
     <div class="col-sm-12 col-xl-6 col-md-6 m-0 row mt-3 form-outer">
         <div class="col-12 m-0 p-0 d-flex justify-content-between align-items-center" id="hija">
             <span class="text-black black small mt-1 jutify-content-end">{{ $Pregunta->preg_nombre }}</span>
-            {{-- <div type="button" class="btn bg-info p-2 rounded-0 text-center justify-content-end" --}}
-                {{-- data-bs-toggle="tooltip" data-bs-placement="top" title="{{ $Pregunta->PREG_AYUDA }}">
+            {{-- <div type="button" class="btn bg-info p-2 rounded-0 text-center justify-content-end" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="{{ $Pregunta->PREG_AYUDA }}">
                 <i class="fas fa-question black"></i>
             </div> --}}
         </div>
@@ -199,32 +149,14 @@
                 @break
             @endswitch
 
-            <div class="invalid-feedback small">
-                {{ $ErrorMessage }}
-            </div>
-
-
+        <div class="invalid-feedback small">
+            {{ $ErrorMessage }}
         </div>
 
-        {!! $DivDepende !!}
 
-        @if ($Pregunta->perd_respuesta && $Pregunta->tipe_id == 2)
-            <script>
-                GetHijas('#campoPregunta{{ $Pregunta->preg_id }}', {{ $Pregunta->perd_respuesta }}, 0)
-            </script>
-        @endif
+    </div>
 
-        @php
-            $FormActual = $Pregunta->secc_id;
-            
-            if (isset($Pregunta->perd_respuesta)) {
-                $Fill = true;
-            }
-        @endphp
-
-    @endforeach
-    <script>
-        if (!$('.tabSection-' + '{{ $Tab - 1 }}').hasClass('disabled')) {
-            $('.tabSection-' + '{{ $Tab }}').removeClass('disabled');
-        }
-    </script>
+    {!! $DivDepende !!}
+@endforeach
+<div id="map" class="my-4 d-none" idMapa="" variable="#coordenadas"></div>
+                </div>

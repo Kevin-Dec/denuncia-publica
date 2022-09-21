@@ -37,7 +37,7 @@ class HomeController extends Controller
     {
             $categorias = DB::select('Select count(*) as total ,ct.nomb_categoria as cate  from permisos as pm 
             inner join permiso_detalle as pd on pd.perm_id = pm.perm_id and pd.preg_id = 193 
-            right join categorias as ct on ct.id_categoria = pd.perd_respuesta group by ct.id_categoria
+            inner join categorias as ct on ct.id_categoria = pd.perd_respuesta group by ct.id_categoria
         ');
          return $categorias;
     }
@@ -58,7 +58,7 @@ class HomeController extends Controller
         $departamentos = DB::select('Select count(*) as total, dp.DEPA_NOMBRE as depa from permisos as pm
         inner join permiso_detalle as pd 
         on pd.perm_id = pm.perm_id
-        right join departamento as dp 
+        inner join departamento as dp 
         on dp.DEPA_NOMBRE = pd.perd_respuesta 
         and pd.preg_id = 159
         group by dp.DEPA_NOMBRE');

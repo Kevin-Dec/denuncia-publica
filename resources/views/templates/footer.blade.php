@@ -12,17 +12,17 @@
                 <h5 class="col-12 text-left mb-2">Redes sociales</h5>
 
                 <div class="col-xl-6 col-md-6 col-sm-12 text-left">
-                    <i class="fab fa-facebook-square colorSeaText small">&nbsp&nbsp&nbsp /marn.gob.sv</i>
+                    <i class="fab fa-facebook-square colorSeaText small">&nbsp&nbsp&nbsp {{$Info->sucu_facebook}}</i>
                 </div>
                 
                 <div class="col-xl-6 col-md-6 col-sm-12 text-left">
-                    <i class="fab fa-twitter-square colorSeaText small">&nbsp&nbsp&nbsp @MARN_SV</i>
+                    <i class="fab fa-twitter-square colorSeaText small">&nbsp&nbsp&nbsp {{$Info->sucu_twitter}}</i>
                 </div>
                 <div class="col-xl-6 col-md-6 col-sm-12 text-left">
-                    <i class="fab fa-youtube colorSeaText small">&nbsp&nbsp&nbsp /MARNsv</i>
+                    <i class="fab fa-youtube colorSeaText small">&nbsp&nbsp&nbsp {{$Info->sucu_youtube}}</i>
                 </div>
                 <div class="col-xl-6 col-md-6 col-sm-12 text-left mb-3">
-                    <i class="fa fa-envelope colorSeaText small"> denuncias@marn.gob.sv</i>
+                    <i class="fa fa-envelope colorSeaText small"> &nbsp&nbsp&nbsp {{$Info->sucu_correo}}</i>
                 </div>
             </div>
             

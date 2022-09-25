@@ -86,14 +86,14 @@ class PermisoController extends Controller
             $Permiso->form_id = 15;
             $Permiso->perm_fecha = date("Y-m-d H:i:s");
             $Permiso->esta_id = 1;
-            $Permiso->perm_codigo = $perm_id;
+            $Permiso->perm_codigo = 0;
             $Permiso->fecha_update = date("Y-m-d H:i:s");
             $Permiso->id_proyecto = 0;
             $Permiso->save();
-            $id_perm = $Permiso->perm_id;
+             $id_perm = $Permiso->perm_id;
             foreach ($request->campoPregunta as $id => $valor) {
                 try {
-                    DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [$id, $request->seccion, $valor, $id_perm, 15]);
+                    DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [$id, $request->seccion, $valor, $Permiso->perm_id, 15]);
                 } catch (\Throwable $th) {
                     Log::error($th);
                 }
@@ -130,7 +130,7 @@ class PermisoController extends Controller
             'id' => 1,
             'remitente' => 0,
             'codigo' => $perm_id,
-            'id' => $id->perm_id,
+            'id' =>$Permiso->perm_id,
         ];
         foreach ($datos as $dato) {
             Log::alert($dato);

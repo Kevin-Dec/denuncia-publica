@@ -77,13 +77,14 @@ class PermisoController extends Controller
 
     public function GuardarPermiso(Request $request)
     {
-
+        log::alert($request);
         $id_perm = rand(1, 999999);
         $perm_id = "DA-" . $id_perm;
 
         try {
             $Permiso = new Permiso();
             $Permiso->form_id = 15;
+            $Permiso->forma_ingreso = 0;
             $Permiso->perm_fecha = date("Y-m-d H:i:s");
             $Permiso->esta_id = 1;
             $Permiso->perm_codigo = 0;

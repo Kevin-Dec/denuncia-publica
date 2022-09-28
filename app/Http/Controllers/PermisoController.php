@@ -22,7 +22,7 @@ class PermisoController extends Controller
 {
     public function index($Palabra = '')
     {
-        $Permisos = Permiso::select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle', 'estg.estg_nombre as estado')
+        $Permisos = Permiso::select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle', 'estg.estg_nombre as estado', 'permisos.fecha_aceptacion')
             ->leftjoin('permiso_detalle as ped', 'ped.perm_id', 'permisos.perm_id')
             ->leftjoin('permiso_detalle as pd', 'pd.perm_id', 'permisos.perm_id')
             ->leftjoin('departamento as dpt', 'pd.perd_respuesta', 'dpt.DEPA_ID')

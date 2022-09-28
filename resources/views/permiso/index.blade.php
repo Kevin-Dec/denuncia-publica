@@ -7,7 +7,7 @@
                 <th>Descripcion</th>
                 {{-- <th>Localidad</th> --}}
                 <th>Estado de denuncia</th>
-                <th>Fecha de incidente</th>
+                <th>Fecha de aceptacion</th>
             @endslot
             @slot('accionBuscar')
                 onkeyup="if(event.keyCode == 13) MakeRequestData('{{ route('buscar-denuncia') }}' + '/' + $(this).val() ,

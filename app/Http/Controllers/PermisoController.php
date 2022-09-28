@@ -22,7 +22,7 @@ class PermisoController extends Controller
 {
     public function index($Palabra = '')
     {
-        $Permisos = Permiso::select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle', 'estg.estg_nombre as estado')
+        $Permisos = Permiso::select('permisos.perm_codigo', 'ped.perd_respuesta as fecha', 'dpt.depa_nombre as localidad', 'pede.perd_respuesta as detalle', 'estg.estg_nombre as estado', 'permisos.fecha_aceptacion')
             ->leftjoin('permiso_detalle as ped', 'ped.perm_id', 'permisos.perm_id')
             ->leftjoin('permiso_detalle as pd', 'pd.perm_id', 'permisos.perm_id')
             ->leftjoin('departamento as dpt', 'pd.perd_respuesta', 'dpt.DEPA_ID')
@@ -77,23 +77,24 @@ class PermisoController extends Controller
 
     public function GuardarPermiso(Request $request)
     {
-
+        log::alert($request);
         $id_perm = rand(1, 999999);
         $perm_id = "DA-" . $id_perm;
 
         try {
             $Permiso = new Permiso();
             $Permiso->form_id = 15;
+            $Permiso->forma_ingreso = 0;
             $Permiso->perm_fecha = date("Y-m-d H:i:s");
             $Permiso->esta_id = 1;
-            $Permiso->perm_codigo = $perm_id;
+            $Permiso->perm_codigo = 0;
             $Permiso->fecha_update = date("Y-m-d H:i:s");
             $Permiso->id_proyecto = 0;
             $Permiso->save();
-            $id_perm = $Permiso->perm_id;
+             $id_perm = $Permiso->perm_id;
             foreach ($request->campoPregunta as $id => $valor) {
                 try {
-                    DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [$id, $request->seccion, $valor, $id_perm, 15]);
+                    DB::insert('insert into permiso_detalle (preg_id, secc_id, perd_respuesta, perm_id, form_id) values (?,?,?,?,?)', [$id, $request->seccion, $valor, $Permiso->perm_id, 15]);
                 } catch (\Throwable $th) {
                     Log::error($th);
                 }
@@ -130,7 +131,7 @@ class PermisoController extends Controller
             'id' => 1,
             'remitente' => 0,
             'codigo' => $perm_id,
-            'id' => $id->perm_id,
+            'id' =>$Permiso->perm_id,
         ];
         foreach ($datos as $dato) {
             Log::alert($dato);

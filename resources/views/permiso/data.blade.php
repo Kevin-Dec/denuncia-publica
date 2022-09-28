@@ -4,7 +4,7 @@
         <td> {{ $item->detalle }} </td>
         {{-- <td> {{ $item->localidad }} </td> --}}
         <td> {{ $item->estado }} </td>
-        <td> {{ $item->fecha }} </td>
+        <td> {{ $item->fecha_aceptacion}} </td>
     </tr>
 
 @empty

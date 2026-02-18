@@ -3,12 +3,27 @@
     @include('inicio.estadisticas')
 @endsection
 
+
+
 @section('scripts')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
     <script>
         $(document).ready(function() {
+            // --- CÓDIGO NUEVO PARA EL QR ---
+            // 1. Detectamos si la URL tiene parametros
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // 2. Si existe el parametro "abrir" con valor "denuncia"
+            if (urlParams.get('abrir') === 'denuncia') {
+                console.log("QR Detectado: Abriendo formulario...");
+                // 3. Simulamos el clic cargando la vista del formulario
+                LoadPage('{{ route("Proyecto.Form") }}');
+            }
+            // -------------------------------
+
+            // ... AQUÍ SIGUE TU CÓDIGO ORIGINAL DE LAS GRÁFICAS ...
             var cData = JSON.parse('<?php echo $data; ?>')
-            console.log("entra")
+            
             const ctx = document.getElementById('chartDepar');
             const myChart = new Chart(ctx, {
                 type: 'bar',
@@ -36,23 +51,18 @@
                             'rgb(201, 203, 207)'
                         ],
                         borderWidth: 1
-
                     }],
-
-
                 },
-            options: {
-                        scales: {
-                            yAxes: [{
-                                ticks: {
-                                    beginAtZero: true
-                                }
-                            }]
-                        },
-                        
-                indexAxis: 'y'
-                    }
+                options: {
+                    scales: {
+                        yAxes: [{
+                            ticks: { beginAtZero: true }
+                        }]
+                    },
+                    indexAxis: 'y'
+                }
             })
+
             const ctx2 = document.getElementById('chartCat');
             const myChart2 = new Chart(ctx2, {
                 type: 'bar',
@@ -80,22 +90,18 @@
                             'rgb(201, 203, 207)'
                         ],
                         borderWidth: 1,
-
                     }],
-                    
-            },
-            options: {
-                        scales: {
-                            yAxes: [{
-                                ticks: {
-                                    beginAtZero: true
-                                }
-                            }]
-                        }
+                },
+                options: {
+                    scales: {
+                        yAxes: [{
+                            ticks: { beginAtZero: true }
+                        }]
                     }
-
-
-                })
+                }
+            })
         })
     </script>
 @endsection
+
+

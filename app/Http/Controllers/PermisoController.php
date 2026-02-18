@@ -170,4 +170,41 @@ class PermisoController extends Controller
         }
         return $this->index();
     }
+
+
+public function VistaQR()
+    {
+        // 1. Datos básicos
+        $Info = Sucursal::find(Config::get('constants.id_sucursal'));
+        $Forms = Formulario::where('sucu_id', Config::get('constants.id_sucursal'))->get();
+
+        // 2. CORRECCIÓN DEL ERROR "Array to string conversion"
+        // Tu vista espera un JSON (texto), no un Array. Usamos json_encode.
+        
+        $arrayData = [
+            'catTotal' => [0],
+            'catNombre' => ['-'],
+            'depTotal' => [0],
+            'depNombre' => ['-']
+        ];
+        // Convertimos el arreglo a Texto JSON
+        $data = json_encode($arrayData);
+
+        // 3. Datos de denuncias (estos sí suelen ser objetos/arrays en la vista de estadísticas)
+        // Si esto vuelve a fallar, también lo codificaremos, pero probemos así primero.
+        $denuncias = [
+            (object)['total' => 0], 
+            (object)['total' => 0],
+            (object)['total' => 0]
+        ];
+        // En tu HomeController original hacían: $denuncias = json_decode(...); 
+        // lo que lo convierte en objeto/array, así que esto debería estar bien así.
+
+        // 4. Inicializar sesión
+        Session::put('nuevo-permiso', 1);
+
+        // 5. Retornar vista
+        return view('permiso.denuncia_qr', compact('Info', 'Forms', 'data', 'denuncias'));
+    }
+
 }

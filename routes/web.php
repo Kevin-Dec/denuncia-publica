@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProyectoController;
 use App\Http\Controllers\UsuarioController;
 
+// Ruta pública para el Código QR
+Route::get('/ingreso-denuncia', [PermisoController::class, 'VistaQR'])->name('denuncia.qr');
 
 Route::get('/registro', [UsuarioController::class, 'index'])->name('users.index');
 Route::post('/nuevo-usuario', [UsuarioController::class, 'SaveUser'])->name('nuevo-usuario');

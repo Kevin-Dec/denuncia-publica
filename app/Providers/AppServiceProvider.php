@@ -27,8 +27,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrap();
 
-        // if(env('AMBIENTE', 'production') == 'production'){
-        //     \URL::forceScheme('https');
-        // }
+         if(env('AMBIENTE', 'production') == 'production'){
+             \URL::forceScheme('https');
+         }
     }
 }
